@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nutqu-labs.github.io/nutqu-learning-portal/schemas/v1.0/skill.schema.json",
+  "$defs": {
+    "SkillSource": {
+      "description": "De dónde viene la habilidad.",
+      "enum": [
+        "minedu",
+        "current-school",
+        "new-school"
+      ],
+      "title": "SkillSource",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Nodo del mapa curricular.",
+  "properties": {
+    "id": {
+      "description": "<curso>.<competencia>.g<grado>.<slug>, p. ej. math.cantidad.g5.fracciones-suma-distinto-denominador",
+      "examples": [
+        "math.cantidad.g2.suma-con-canje"
+      ],
+      "pattern": "^(?P<subject>[a-z]+)\\.(?P<competency>[a-z0-9]+(?:-[a-z0-9]+)*)\\.g(?P<grade>[1-9]|1[01])\\.(?P<slug>[a-z0-9]+(?:-[a-z0-9]+)*)$",
+      "title": "Id",
+      "type": "string"
+    },
+    "subject": {
+      "description": "Curso, p. ej. math",
+      "title": "Subject",
+      "type": "string"
+    },
+    "competency": {
+      "description": "Competencia del currículo, p. ej. cantidad",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "title": "Competency",
+      "type": "string"
+    },
+    "grade": {
+      "description": "1-6: primaria; 7-11: secundaria (1.º a 5.º)",
+      "maximum": 11,
+      "minimum": 1,
+      "title": "Grade",
+      "type": "integer"
+    },
+    "name": {
+      "description": "Nombre legible en español",
+      "minLength": 3,
+      "title": "Name",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "title": "Description",
+      "type": "string"
+    },
+    "explanation": {
+      "default": "",
+      "description": "Explicación para el niño (Markdown). Se usa en la sección explanation.",
+      "title": "Explanation",
+      "type": "string"
+    },
+    "prerequisites": {
+      "default": [],
+      "items": {
+        "description": "<curso>.<competencia>.g<grado>.<slug>, p. ej. math.cantidad.g5.fracciones-suma-distinto-denominador",
+        "examples": [
+          "math.cantidad.g2.suma-con-canje"
+        ],
+        "pattern": "^(?P<subject>[a-z]+)\\.(?P<competency>[a-z0-9]+(?:-[a-z0-9]+)*)\\.g(?P<grade>[1-9]|1[01])\\.(?P<slug>[a-z0-9]+(?:-[a-z0-9]+)*)$",
+        "type": "string"
+      },
+      "title": "Prerequisites",
+      "type": "array"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/SkillSource"
+      },
+      "minItems": 1,
+      "title": "Sources",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "subject",
+    "competency",
+    "grade",
+    "name",
+    "sources"
+  ],
+  "title": "Skill",
+  "type": "object"
+}

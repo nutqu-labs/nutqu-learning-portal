@@ -1,0 +1,669 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nutqu-labs.github.io/nutqu-learning-portal/schemas/v1.0/package.schema.json",
+  "$defs": {
+    "DecimalAnswer": {
+      "additionalProperties": false,
+      "description": "Número decimal exacto, escrito con punto. Al niño se le muestra con coma (3,75).",
+      "properties": {
+        "kind": {
+          "const": "decimal",
+          "default": "decimal",
+          "title": "Kind",
+          "type": "string"
+        },
+        "value": {
+          "description": "Con punto decimal y al menos una cifra decimal, p. ej. 3.75",
+          "examples": [
+            "3.75",
+            "0.5"
+          ],
+          "pattern": "^\\d+\\.\\d+$",
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "DecimalAnswer",
+      "type": "object"
+    },
+    "Distractor": {
+      "additionalProperties": false,
+      "description": "Respuesta incorrecta plausible, derivada de un error típico.",
+      "properties": {
+        "value": {
+          "discriminator": {
+            "mapping": {
+              "decimal": "#/$defs/DecimalAnswer",
+              "fraction": "#/$defs/FractionAnswer",
+              "integer": "#/$defs/IntegerAnswer",
+              "text": "#/$defs/TextAnswer"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/IntegerAnswer"
+            },
+            {
+              "$ref": "#/$defs/FractionAnswer"
+            },
+            {
+              "$ref": "#/$defs/DecimalAnswer"
+            },
+            {
+              "$ref": "#/$defs/TextAnswer"
+            }
+          ],
+          "title": "Value"
+        },
+        "error": {
+          "description": "Error típico que produce este valor, p. ej. suma-denominadores",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Error",
+          "type": "string"
+        },
+        "feedback": {
+          "description": "Qué decirle al niño si responde este valor. Orienta sin dar la respuesta",
+          "minLength": 3,
+          "title": "Feedback",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "error",
+        "feedback"
+      ],
+      "title": "Distractor",
+      "type": "object"
+    },
+    "FractionAnswer": {
+      "additionalProperties": false,
+      "description": "Fracción. Si `simplified` es True, debe estar en su mínima expresión.",
+      "properties": {
+        "kind": {
+          "const": "fraction",
+          "default": "fraction",
+          "title": "Kind",
+          "type": "string"
+        },
+        "numerator": {
+          "title": "Numerator",
+          "type": "integer"
+        },
+        "denominator": {
+          "exclusiveMinimum": 0,
+          "title": "Denominator",
+          "type": "integer"
+        },
+        "simplified": {
+          "default": true,
+          "title": "Simplified",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "numerator",
+        "denominator"
+      ],
+      "title": "FractionAnswer",
+      "type": "object"
+    },
+    "IntegerAnswer": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "integer",
+          "default": "integer",
+          "title": "Kind",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "IntegerAnswer",
+      "type": "object"
+    },
+    "Item": {
+      "additionalProperties": false,
+      "description": "Producido en la etapa 4 (código) y enriquecido en la etapa 5 (LLM).",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "skill_id": {
+          "description": "<curso>.<competencia>.g<grado>.<slug>, p. ej. math.cantidad.g5.fracciones-suma-distinto-denominador",
+          "examples": [
+            "math.cantidad.g2.suma-con-canje"
+          ],
+          "pattern": "^(?P<subject>[a-z]+)\\.(?P<competency>[a-z0-9]+(?:-[a-z0-9]+)*)\\.g(?P<grade>[1-9]|1[01])\\.(?P<slug>[a-z0-9]+(?:-[a-z0-9]+)*)$",
+          "title": "Skill Id",
+          "type": "string"
+        },
+        "difficulty": {
+          "description": "1: básico, 2: medio, 3: reto",
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Difficulty",
+          "type": "integer"
+        },
+        "seed": {
+          "description": "Semilla del generador: la misma semilla da el mismo ítem",
+          "title": "Seed",
+          "type": "integer"
+        },
+        "params": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Números elegidos por el generador",
+          "title": "Params",
+          "type": "object"
+        },
+        "exercise": {
+          "description": "El ejercicio en forma simbólica, p. ej. '85 + 9 = ?' o '3/4 = ?/8'. Permite mostrarlo en columnas o junto al enunciado",
+          "minLength": 1,
+          "title": "Exercise",
+          "type": "string"
+        },
+        "answer": {
+          "discriminator": {
+            "mapping": {
+              "decimal": "#/$defs/DecimalAnswer",
+              "fraction": "#/$defs/FractionAnswer",
+              "integer": "#/$defs/IntegerAnswer",
+              "text": "#/$defs/TextAnswer"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/IntegerAnswer"
+            },
+            {
+              "$ref": "#/$defs/FractionAnswer"
+            },
+            {
+              "$ref": "#/$defs/DecimalAnswer"
+            },
+            {
+              "$ref": "#/$defs/TextAnswer"
+            }
+          ],
+          "title": "Answer"
+        },
+        "distractors": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Distractor"
+          },
+          "title": "Distractors",
+          "type": "array"
+        },
+        "response": {
+          "default": "input",
+          "description": "input: el niño escribe la respuesta. choice: elige entre la respuesta y los distractores, mezclados",
+          "enum": [
+            "input",
+            "choice"
+          ],
+          "title": "Response",
+          "type": "string"
+        },
+        "figure": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "svg": "#/$defs/SvgFigure",
+                  "table": "#/$defs/TableFigure"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/SvgFigure"
+                },
+                {
+                  "$ref": "#/$defs/TableFigure"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Dibujo o tabla que acompaña",
+          "title": "Figure"
+        },
+        "stem": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Enunciado contextualizado. Markdown limitado: **negrita**, listas numeradas y párrafos separados por línea en blanco",
+          "title": "Stem"
+        },
+        "hints": {
+          "default": [],
+          "description": "Pistas graduadas, de la más general a la más concreta",
+          "items": {
+            "type": "string"
+          },
+          "title": "Hints",
+          "type": "array"
+        },
+        "explanation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Solución paso a paso. Markdown limitado: **negrita**, listas numeradas y párrafos separados por línea en blanco",
+          "title": "Explanation"
+        }
+      },
+      "required": [
+        "id",
+        "skill_id",
+        "difficulty",
+        "seed",
+        "params",
+        "exercise",
+        "answer"
+      ],
+      "title": "Item",
+      "type": "object"
+    },
+    "PackageKind": {
+      "enum": [
+        "practice",
+        "assessment"
+      ],
+      "title": "PackageKind",
+      "type": "string"
+    },
+    "PackageStatus": {
+      "enum": [
+        "draft",
+        "generated",
+        "validated",
+        "approved",
+        "published",
+        "rejected"
+      ],
+      "title": "PackageStatus",
+      "type": "string"
+    },
+    "SectionKind": {
+      "enum": [
+        "explanation",
+        "guided-example",
+        "practice",
+        "quiz"
+      ],
+      "title": "SectionKind",
+      "type": "string"
+    },
+    "SectionRules": {
+      "additionalProperties": false,
+      "description": "Cómo responde el niño en una sección. El portal las aplica tal cual.",
+      "properties": {
+        "hints": {
+          "description": "Si puede pedir pistas",
+          "title": "Hints",
+          "type": "boolean"
+        },
+        "max_attempts": {
+          "description": "Intentos por ítem antes de pasar al siguiente",
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Max Attempts",
+          "type": "integer"
+        },
+        "explanation": {
+          "description": "Cuándo ver la solución paso a paso: siempre, al agotar los intentos o al terminar la sección",
+          "enum": [
+            "always",
+            "after-attempts",
+            "after-section"
+          ],
+          "title": "Explanation",
+          "type": "string"
+        },
+        "feedback": {
+          "description": "Si al fallar se muestra el `feedback` del distractor",
+          "title": "Feedback",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "hints",
+        "max_attempts",
+        "explanation",
+        "feedback"
+      ],
+      "title": "SectionRules",
+      "type": "object"
+    },
+    "SvgFigure": {
+      "additionalProperties": false,
+      "description": "Dibujo generado por código: figuras, cuadrículas, gráficos de barras.",
+      "properties": {
+        "kind": {
+          "const": "svg",
+          "default": "svg",
+          "title": "Kind",
+          "type": "string"
+        },
+        "svg": {
+          "description": "Documento SVG autocontenido",
+          "maxLength": 50000,
+          "title": "Svg",
+          "type": "string"
+        },
+        "alt": {
+          "description": "Descripción del dibujo para quien no lo ve (y para el LLM)",
+          "minLength": 3,
+          "title": "Alt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "svg",
+        "alt"
+      ],
+      "title": "SvgFigure",
+      "type": "object"
+    },
+    "TableFigure": {
+      "additionalProperties": false,
+      "description": "Tabla de datos: tablas de conteo, de doble entrada.",
+      "properties": {
+        "kind": {
+          "const": "table",
+          "default": "table",
+          "title": "Kind",
+          "type": "string"
+        },
+        "caption": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Caption"
+        },
+        "headers": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Headers",
+          "type": "array"
+        },
+        "rows": {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "minItems": 1,
+          "title": "Rows",
+          "type": "array"
+        }
+      },
+      "required": [
+        "headers",
+        "rows"
+      ],
+      "title": "TableFigure",
+      "type": "object"
+    },
+    "TextAnswer": {
+      "additionalProperties": false,
+      "description": "Palabra o símbolo: un ordinal, 'imposible', una figura, 🔵.",
+      "properties": {
+        "kind": {
+          "const": "text",
+          "default": "text",
+          "title": "Kind",
+          "type": "string"
+        },
+        "value": {
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        },
+        "accepted": {
+          "default": [],
+          "description": "Otras formas válidas de escribirla, p. ej. '15.º' para 'decimoquinto'",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Accepted",
+          "type": "array"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "TextAnswer",
+      "type": "object"
+    },
+    "Unit": {
+      "additionalProperties": false,
+      "description": "Unidad generada a partir de una ficha de diseño.",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "design_id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Design Id",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 3,
+          "title": "Title",
+          "type": "string"
+        },
+        "skill_ids": {
+          "items": {
+            "description": "<curso>.<competencia>.g<grado>.<slug>, p. ej. math.cantidad.g5.fracciones-suma-distinto-denominador",
+            "examples": [
+              "math.cantidad.g2.suma-con-canje"
+            ],
+            "pattern": "^(?P<subject>[a-z]+)\\.(?P<competency>[a-z0-9]+(?:-[a-z0-9]+)*)\\.g(?P<grade>[1-9]|1[01])\\.(?P<slug>[a-z0-9]+(?:-[a-z0-9]+)*)$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Skill Ids",
+          "type": "array"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/$defs/UnitSection"
+          },
+          "minItems": 1,
+          "title": "Sections",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "design_id",
+        "title",
+        "skill_ids",
+        "sections"
+      ],
+      "title": "Unit",
+      "type": "object"
+    },
+    "UnitSection": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/SectionKind"
+        },
+        "body": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Texto de la sección. Markdown limitado: **negrita**, listas numeradas y párrafos separados por línea en blanco",
+          "title": "Body"
+        },
+        "items": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Item"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "rules": {
+          "$ref": "#/$defs/SectionRules",
+          "default": null,
+          "description": "Si no se indica, las de su tipo (DEFAULT_RULES)"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "UnitSection",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Conjunto versionado e inmutable de unidades. Es lo único que viaja al portal.",
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "status": {
+      "$ref": "#/$defs/PackageStatus"
+    },
+    "kind": {
+      "$ref": "#/$defs/PackageKind",
+      "default": "practice"
+    },
+    "title": {
+      "minLength": 3,
+      "title": "Title",
+      "type": "string"
+    },
+    "subject": {
+      "title": "Subject",
+      "type": "string"
+    },
+    "learner_alias": {
+      "description": "Alias público del niño. Nunca su nombre completo: los paquetes se publican en un sitio público.",
+      "examples": [
+        "peque",
+        "mayor"
+      ],
+      "pattern": "^[a-z][a-z0-9-]{1,19}$",
+      "title": "Learner Alias",
+      "type": "string"
+    },
+    "skill_ids": {
+      "items": {
+        "description": "<curso>.<competencia>.g<grado>.<slug>, p. ej. math.cantidad.g5.fracciones-suma-distinto-denominador",
+        "examples": [
+          "math.cantidad.g2.suma-con-canje"
+        ],
+        "pattern": "^(?P<subject>[a-z]+)\\.(?P<competency>[a-z0-9]+(?:-[a-z0-9]+)*)\\.g(?P<grade>[1-9]|1[01])\\.(?P<slug>[a-z0-9]+(?:-[a-z0-9]+)*)$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Skill Ids",
+      "type": "array"
+    },
+    "units": {
+      "items": {
+        "$ref": "#/$defs/Unit"
+      },
+      "minItems": 1,
+      "title": "Units",
+      "type": "array"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "review_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Comentario del padre al revisar",
+      "title": "Review Note"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "status",
+    "title",
+    "subject",
+    "learner_alias",
+    "skill_ids",
+    "units",
+    "created_at"
+  ],
+  "title": "Package",
+  "type": "object"
+}

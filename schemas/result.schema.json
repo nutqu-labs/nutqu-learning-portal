@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nutqu-labs.github.io/nutqu-learning-portal/schemas/v1.0/result.schema.json",
+  "$defs": {
+    "SectionKind": {
+      "enum": [
+        "explanation",
+        "guided-example",
+        "practice",
+        "quiz"
+      ],
+      "title": "SectionKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Un ítem respondido por un niño.",
+  "properties": {
+    "learner_alias": {
+      "description": "Alias público del niño. Nunca su nombre completo: los paquetes se publican en un sitio público.",
+      "examples": [
+        "peque",
+        "mayor"
+      ],
+      "pattern": "^[a-z][a-z0-9-]{1,19}$",
+      "title": "Learner Alias",
+      "type": "string"
+    },
+    "package_id": {
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "title": "Package Id",
+      "type": "string"
+    },
+    "package_version": {
+      "minimum": 1,
+      "title": "Package Version",
+      "type": "integer"
+    },
+    "item_id": {
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "title": "Item Id",
+      "type": "string"
+    },
+    "skill_id": {
+      "description": "<curso>.<competencia>.g<grado>.<slug>, p. ej. math.cantidad.g5.fracciones-suma-distinto-denominador",
+      "examples": [
+        "math.cantidad.g2.suma-con-canje"
+      ],
+      "pattern": "^(?P<subject>[a-z]+)\\.(?P<competency>[a-z0-9]+(?:-[a-z0-9]+)*)\\.g(?P<grade>[1-9]|1[01])\\.(?P<slug>[a-z0-9]+(?:-[a-z0-9]+)*)$",
+      "title": "Skill Id",
+      "type": "string"
+    },
+    "section": {
+      "$ref": "#/$defs/SectionKind"
+    },
+    "correct": {
+      "description": "Acertó en el primer intento",
+      "title": "Correct",
+      "type": "boolean"
+    },
+    "attempts": {
+      "description": "Intentos hasta acertar o rendirse",
+      "minimum": 1,
+      "title": "Attempts",
+      "type": "integer"
+    },
+    "response": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Lo que respondió en el primer intento, tal como lo escribió o eligió. Permite saber qué error típico cometió",
+      "title": "Response"
+    },
+    "answered_at": {
+      "format": "date-time",
+      "title": "Answered At",
+      "type": "string"
+    },
+    "source": {
+      "default": "portal",
+      "enum": [
+        "portal",
+        "manual",
+        "diagnosis"
+      ],
+      "title": "Source",
+      "type": "string"
+    }
+  },
+  "required": [
+    "learner_alias",
+    "package_id",
+    "package_version",
+    "item_id",
+    "skill_id",
+    "section",
+    "correct",
+    "attempts",
+    "answered_at"
+  ],
+  "title": "PracticeResult",
+  "type": "object"
+}

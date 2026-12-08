@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nutqu-labs.github.io/nutqu-learning-portal/schemas/v1.0/index.schema.json",
+  "$defs": {
+    "PackageIndexEntry": {
+      "additionalProperties": false,
+      "description": "Resumen de un paquete publicado, para listar sin abrir cada archivo.",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "title": {
+          "minLength": 3,
+          "title": "Title",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/PackageKind"
+        },
+        "subject": {
+          "title": "Subject",
+          "type": "string"
+        },
+        "learner_alias": {
+          "description": "Alias público del niño. Nunca su nombre completo: los paquetes se publican en un sitio público.",
+          "examples": [
+            "peque",
+            "mayor"
+          ],
+          "pattern": "^[a-z][a-z0-9-]{1,19}$",
+          "title": "Learner Alias",
+          "type": "string"
+        },
+        "skill_ids": {
+          "items": {
+            "description": "<curso>.<competencia>.g<grado>.<slug>, p. ej. math.cantidad.g5.fracciones-suma-distinto-denominador",
+            "examples": [
+              "math.cantidad.g2.suma-con-canje"
+            ],
+            "pattern": "^(?P<subject>[a-z]+)\\.(?P<competency>[a-z0-9]+(?:-[a-z0-9]+)*)\\.g(?P<grade>[1-9]|1[01])\\.(?P<slug>[a-z0-9]+(?:-[a-z0-9]+)*)$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Skill Ids",
+          "type": "array"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "path": {
+          "description": "Ruta del paquete relativa a la raíz del portal",
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "title",
+        "kind",
+        "subject",
+        "learner_alias",
+        "skill_ids",
+        "created_at",
+        "path"
+      ],
+      "title": "PackageIndexEntry",
+      "type": "object"
+    },
+    "PackageKind": {
+      "enum": [
+        "practice",
+        "assessment"
+      ],
+      "title": "PackageKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "`packages/index.json` del portal: paquetes publicados, el más reciente primero.",
+  "properties": {
+    "packages": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/PackageIndexEntry"
+      },
+      "title": "Packages",
+      "type": "array"
+    }
+  },
+  "title": "PackageIndex",
+  "type": "object"
+}

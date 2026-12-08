@@ -1,0 +1,750 @@
+{
+  "schema_version": "1.0",
+  "id": "demo-cinco-decimales-suma-resta",
+  "version": 1,
+  "status": "published",
+  "kind": "practice",
+  "title": "Suma y resta de decimales",
+  "subject": "math",
+  "learner_alias": "demo-cinco",
+  "skill_ids": [
+    "math.cantidad.g5.decimales-suma-resta"
+  ],
+  "units": [
+    {
+      "id": "demo-cinco-decimales-suma-resta-v1",
+      "design_id": "demo-cinco-decimales-suma-resta-v1",
+      "title": "Suma y resta de decimales",
+      "skill_ids": [
+        "math.cantidad.g5.decimales-suma-resta"
+      ],
+      "sections": [
+        {
+          "kind": "explanation",
+          "body": "Escribimos los números con las **comas una debajo de la otra**.\nSi falta una cifra, completamos con 0. Luego sumamos o restamos como siempre.\nEjemplo: 3,5 + 1,25 → 3,50 + 1,25 = **4,75**.\n",
+          "items": [],
+          "rules": {
+            "hints": false,
+            "max_attempts": 1,
+            "explanation": "always",
+            "feedback": false
+          }
+        },
+        {
+          "kind": "guided-example",
+          "body": null,
+          "items": [
+            {
+              "id": "decimales-suma-resta-1-4127001",
+              "skill_id": "math.cantidad.g5.decimales-suma-resta",
+              "difficulty": 1,
+              "seed": 4127001,
+              "params": {
+                "a": 250,
+                "b": 590,
+                "pa": 1,
+                "pb": 1,
+                "op": 0
+              },
+              "exercise": "2,5 + 5,9 = ?",
+              "answer": {
+                "kind": "decimal",
+                "value": "8.4"
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "8.5"
+                  },
+                  "error": "decima-de-mas",
+                  "feedback": "Revisa los décimos: te sobra uno."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "8.3"
+                  },
+                  "error": "decima-de-menos",
+                  "feedback": "Revisa los décimos: te falta uno."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "3.4"
+                  },
+                  "error": "resta-en-vez-de-sumar",
+                  "feedback": "Revisa la operación: aquí hay que juntar, no quitar."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "Sofía compró 2,5 kg de papa y 5,9 kg de camote. ¿Cuántos kilogramos compró en total?",
+              "hints": [
+                "Escribe los números uno debajo del otro, con las comas alineadas.",
+                "Completa con ceros para que tengan las mismas cifras decimales: 2,50 y 5,90."
+              ],
+              "explanation": "Alineo las comas: 2,50 + 5,90 = **8,4**."
+            }
+          ],
+          "rules": {
+            "hints": true,
+            "max_attempts": 3,
+            "explanation": "always",
+            "feedback": true
+          }
+        },
+        {
+          "kind": "practice",
+          "body": null,
+          "items": [
+            {
+              "id": "decimales-suma-resta-1-4127002",
+              "skill_id": "math.cantidad.g5.decimales-suma-resta",
+              "difficulty": 1,
+              "seed": 4127002,
+              "params": {
+                "a": 260,
+                "b": 150,
+                "pa": 1,
+                "pb": 1,
+                "op": 0
+              },
+              "exercise": "2,6 + 1,5 = ?",
+              "answer": {
+                "kind": "decimal",
+                "value": "4.1"
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "4.2"
+                  },
+                  "error": "decima-de-mas",
+                  "feedback": "Revisa los décimos: te sobra uno."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "4.0"
+                  },
+                  "error": "decima-de-menos",
+                  "feedback": "Revisa los décimos: te falta uno."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "1.1"
+                  },
+                  "error": "resta-en-vez-de-sumar",
+                  "feedback": "Revisa la operación: aquí hay que juntar, no quitar."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "Inti compró 2,6 kg de papa y 1,5 kg de camote. ¿Cuántos kilogramos compró en total?",
+              "hints": [
+                "Escribe los números uno debajo del otro, con las comas alineadas.",
+                "Completa con ceros para que tengan las mismas cifras decimales: 2,60 y 1,50."
+              ],
+              "explanation": "Alineo las comas: 2,60 + 1,50 = **4,1**."
+            },
+            {
+              "id": "decimales-suma-resta-1-4127003",
+              "skill_id": "math.cantidad.g5.decimales-suma-resta",
+              "difficulty": 1,
+              "seed": 4127003,
+              "params": {
+                "a": 280,
+                "b": 390,
+                "pa": 1,
+                "pb": 1,
+                "op": 0
+              },
+              "exercise": "2,8 + 3,9 = ?",
+              "answer": {
+                "kind": "decimal",
+                "value": "6.7"
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "6.8"
+                  },
+                  "error": "decima-de-mas",
+                  "feedback": "Revisa los décimos: te sobra uno."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "6.6"
+                  },
+                  "error": "decima-de-menos",
+                  "feedback": "Revisa los décimos: te falta uno."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "1.1"
+                  },
+                  "error": "resta-en-vez-de-sumar",
+                  "feedback": "Revisa la operación: aquí hay que juntar, no quitar."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "Naira compró 2,8 kg de papa y 3,9 kg de camote. ¿Cuántos kilogramos compró en total?",
+              "hints": [
+                "Escribe los números uno debajo del otro, con las comas alineadas.",
+                "Completa con ceros para que tengan las mismas cifras decimales: 2,80 y 3,90."
+              ],
+              "explanation": "Alineo las comas: 2,80 + 3,90 = **6,7**."
+            },
+            {
+              "id": "decimales-suma-resta-1-4127004",
+              "skill_id": "math.cantidad.g5.decimales-suma-resta",
+              "difficulty": 1,
+              "seed": 4127004,
+              "params": {
+                "a": 330,
+                "b": 890,
+                "pa": 1,
+                "pb": 1,
+                "op": 0
+              },
+              "exercise": "3,3 + 8,9 = ?",
+              "answer": {
+                "kind": "decimal",
+                "value": "12.2"
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "12.3"
+                  },
+                  "error": "decima-de-mas",
+                  "feedback": "Revisa los décimos: te sobra uno."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "12.1"
+                  },
+                  "error": "decima-de-menos",
+                  "feedback": "Revisa los décimos: te falta uno."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "5.6"
+                  },
+                  "error": "resta-en-vez-de-sumar",
+                  "feedback": "Revisa la operación: aquí hay que juntar, no quitar."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "Killa corrió 3,3 km el lunes y 8,9 km el martes. ¿Cuántos kilómetros corrió en total?",
+              "hints": [
+                "Escribe los números uno debajo del otro, con las comas alineadas.",
+                "Completa con ceros para que tengan las mismas cifras decimales: 3,30 y 8,90."
+              ],
+              "explanation": "Alineo las comas: 3,30 + 8,90 = **12,2**."
+            },
+            {
+              "id": "decimales-suma-resta-2-4127005",
+              "skill_id": "math.cantidad.g5.decimales-suma-resta",
+              "difficulty": 2,
+              "seed": 4127005,
+              "params": {
+                "a": 983,
+                "b": 910,
+                "pa": 2,
+                "pb": 1,
+                "op": 0
+              },
+              "exercise": "9,83 + 9,1 = ?",
+              "answer": {
+                "kind": "decimal",
+                "value": "18.93"
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "10.74"
+                  },
+                  "error": "alinea-a-la-derecha",
+                  "feedback": "Alinea las comas, no las últimas cifras."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "19.03"
+                  },
+                  "error": "decima-de-mas",
+                  "feedback": "Revisa los décimos: te sobra uno."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "18.83"
+                  },
+                  "error": "decima-de-menos",
+                  "feedback": "Revisa los décimos: te falta uno."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "Yaku corrió 9,83 km el lunes y 9,1 km el martes. ¿Cuántos kilómetros corrió en total?",
+              "hints": [
+                "Escribe los números uno debajo del otro, con las comas alineadas.",
+                "Completa con ceros para que tengan las mismas cifras decimales: 9,83 y 9,10."
+              ],
+              "explanation": "Alineo las comas: 9,83 + 9,10 = **18,93**."
+            },
+            {
+              "id": "decimales-suma-resta-2-4127006",
+              "skill_id": "math.cantidad.g5.decimales-suma-resta",
+              "difficulty": 2,
+              "seed": 4127006,
+              "params": {
+                "a": 691,
+                "b": 440,
+                "pa": 2,
+                "pb": 1,
+                "op": 0
+              },
+              "exercise": "6,91 + 4,4 = ?",
+              "answer": {
+                "kind": "decimal",
+                "value": "11.31"
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "7.35"
+                  },
+                  "error": "alinea-a-la-derecha",
+                  "feedback": "Alinea las comas, no las últimas cifras."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "11.41"
+                  },
+                  "error": "decima-de-mas",
+                  "feedback": "Revisa los décimos: te sobra uno."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "11.21"
+                  },
+                  "error": "decima-de-menos",
+                  "feedback": "Revisa los décimos: te falta uno."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "Thiago corrió 6,91 km el lunes y 4,4 km el martes. ¿Cuántos kilómetros corrió en total?",
+              "hints": [
+                "Escribe los números uno debajo del otro, con las comas alineadas.",
+                "Completa con ceros para que tengan las mismas cifras decimales: 6,91 y 4,40."
+              ],
+              "explanation": "Alineo las comas: 6,91 + 4,40 = **11,31**."
+            },
+            {
+              "id": "decimales-suma-resta-2-4127007",
+              "skill_id": "math.cantidad.g5.decimales-suma-resta",
+              "difficulty": 2,
+              "seed": 4127007,
+              "params": {
+                "a": 240,
+                "b": 977,
+                "pa": 1,
+                "pb": 2,
+                "op": 0
+              },
+              "exercise": "2,4 + 9,77 = ?",
+              "answer": {
+                "kind": "decimal",
+                "value": "12.17"
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "10.01"
+                  },
+                  "error": "alinea-a-la-derecha",
+                  "feedback": "Alinea las comas, no las últimas cifras."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "12.27"
+                  },
+                  "error": "decima-de-mas",
+                  "feedback": "Revisa los décimos: te sobra uno."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "12.07"
+                  },
+                  "error": "decima-de-menos",
+                  "feedback": "Revisa los décimos: te falta uno."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "Inti compró 2,4 kg de papa y 9,77 kg de camote. ¿Cuántos kilogramos compró en total?",
+              "hints": [
+                "Escribe los números uno debajo del otro, con las comas alineadas.",
+                "Completa con ceros para que tengan las mismas cifras decimales: 2,40 y 9,77."
+              ],
+              "explanation": "Alineo las comas: 2,40 + 9,77 = **12,17**."
+            },
+            {
+              "id": "decimales-suma-resta-3-4127008",
+              "skill_id": "math.cantidad.g5.decimales-suma-resta",
+              "difficulty": 3,
+              "seed": 4127008,
+              "params": {
+                "a": 550,
+                "b": 451,
+                "pa": 1,
+                "pb": 2,
+                "op": 1
+              },
+              "exercise": "5,5 − 4,51 = ?",
+              "answer": {
+                "kind": "decimal",
+                "value": "0.99"
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "1.09"
+                  },
+                  "error": "decima-de-mas",
+                  "feedback": "Revisa los décimos: te sobra uno."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "0.89"
+                  },
+                  "error": "decima-de-menos",
+                  "feedback": "Revisa los décimos: te falta uno."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "10.01"
+                  },
+                  "error": "suma-en-vez-de-restar",
+                  "feedback": "Revisa la operación: aquí hay que quitar, no juntar."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "Una cinta mide 5,5 m. Luciana corta 4,51 m. ¿Cuántos metros de cinta quedan?",
+              "hints": [
+                "Escribe los números uno debajo del otro, con las comas alineadas.",
+                "Completa con ceros para que tengan las mismas cifras decimales: 5,50 y 4,51."
+              ],
+              "explanation": "Alineo las comas: 5,50 − 4,51 = **0,99**."
+            },
+            {
+              "id": "decimales-suma-resta-3-4127009",
+              "skill_id": "math.cantidad.g5.decimales-suma-resta",
+              "difficulty": 3,
+              "seed": 4127009,
+              "params": {
+                "a": 920,
+                "b": 734,
+                "pa": 1,
+                "pb": 2,
+                "op": 1
+              },
+              "exercise": "9,2 − 7,34 = ?",
+              "answer": {
+                "kind": "decimal",
+                "value": "1.86"
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "1.96"
+                  },
+                  "error": "decima-de-mas",
+                  "feedback": "Revisa los décimos: te sobra uno."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "1.76"
+                  },
+                  "error": "decima-de-menos",
+                  "feedback": "Revisa los décimos: te falta uno."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "16.54"
+                  },
+                  "error": "suma-en-vez-de-restar",
+                  "feedback": "Revisa la operación: aquí hay que quitar, no juntar."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "Una cinta mide 9,2 m. Sofía corta 7,34 m. ¿Cuántos metros de cinta quedan?",
+              "hints": [
+                "Escribe los números uno debajo del otro, con las comas alineadas.",
+                "Completa con ceros para que tengan las mismas cifras decimales: 9,20 y 7,34."
+              ],
+              "explanation": "Alineo las comas: 9,20 − 7,34 = **1,86**."
+            }
+          ],
+          "rules": {
+            "hints": true,
+            "max_attempts": 2,
+            "explanation": "after-attempts",
+            "feedback": true
+          }
+        },
+        {
+          "kind": "quiz",
+          "body": null,
+          "items": [
+            {
+              "id": "decimales-suma-resta-2-4127010",
+              "skill_id": "math.cantidad.g5.decimales-suma-resta",
+              "difficulty": 2,
+              "seed": 4127010,
+              "params": {
+                "a": 850,
+                "b": 593,
+                "pa": 1,
+                "pb": 2,
+                "op": 0
+              },
+              "exercise": "8,5 + 5,93 = ?",
+              "answer": {
+                "kind": "decimal",
+                "value": "14.43"
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "6.78"
+                  },
+                  "error": "alinea-a-la-derecha",
+                  "feedback": "Alinea las comas, no las últimas cifras."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "14.53"
+                  },
+                  "error": "decima-de-mas",
+                  "feedback": "Revisa los décimos: te sobra uno."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "14.33"
+                  },
+                  "error": "decima-de-menos",
+                  "feedback": "Revisa los décimos: te falta uno."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "Naira compró 8,5 kg de papa y 5,93 kg de camote. ¿Cuántos kilogramos compró en total?",
+              "hints": [
+                "Escribe los números uno debajo del otro, con las comas alineadas.",
+                "Completa con ceros para que tengan las mismas cifras decimales: 8,50 y 5,93."
+              ],
+              "explanation": "Alineo las comas: 8,50 + 5,93 = **14,43**."
+            },
+            {
+              "id": "decimales-suma-resta-2-4127011",
+              "skill_id": "math.cantidad.g5.decimales-suma-resta",
+              "difficulty": 2,
+              "seed": 4127011,
+              "params": {
+                "a": 610,
+                "b": 519,
+                "pa": 1,
+                "pb": 2,
+                "op": 0
+              },
+              "exercise": "6,1 + 5,19 = ?",
+              "answer": {
+                "kind": "decimal",
+                "value": "11.29"
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "5.8"
+                  },
+                  "error": "alinea-a-la-derecha",
+                  "feedback": "Alinea las comas, no las últimas cifras."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "11.39"
+                  },
+                  "error": "decima-de-mas",
+                  "feedback": "Revisa los décimos: te sobra uno."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "11.19"
+                  },
+                  "error": "decima-de-menos",
+                  "feedback": "Revisa los décimos: te falta uno."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "Killa compró 6,1 kg de papa y 5,19 kg de camote. ¿Cuántos kilogramos compró en total?",
+              "hints": [
+                "Escribe los números uno debajo del otro, con las comas alineadas.",
+                "Completa con ceros para que tengan las mismas cifras decimales: 6,10 y 5,19."
+              ],
+              "explanation": "Alineo las comas: 6,10 + 5,19 = **11,29**."
+            },
+            {
+              "id": "decimales-suma-resta-2-4127012",
+              "skill_id": "math.cantidad.g5.decimales-suma-resta",
+              "difficulty": 2,
+              "seed": 4127012,
+              "params": {
+                "a": 181,
+                "b": 390,
+                "pa": 2,
+                "pb": 1,
+                "op": 0
+              },
+              "exercise": "1,81 + 3,9 = ?",
+              "answer": {
+                "kind": "decimal",
+                "value": "5.71"
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "2.2"
+                  },
+                  "error": "alinea-a-la-derecha",
+                  "feedback": "Alinea las comas, no las últimas cifras."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "5.81"
+                  },
+                  "error": "decima-de-mas",
+                  "feedback": "Revisa los décimos: te sobra uno."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "5.61"
+                  },
+                  "error": "decima-de-menos",
+                  "feedback": "Revisa los décimos: te falta uno."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "Mateo corrió 1,81 km el lunes y 3,9 km el martes. ¿Cuántos kilómetros corrió en total?",
+              "hints": [
+                "Escribe los números uno debajo del otro, con las comas alineadas.",
+                "Completa con ceros para que tengan las mismas cifras decimales: 1,81 y 3,90."
+              ],
+              "explanation": "Alineo las comas: 1,81 + 3,90 = **5,71**."
+            },
+            {
+              "id": "decimales-suma-resta-2-4127013",
+              "skill_id": "math.cantidad.g5.decimales-suma-resta",
+              "difficulty": 2,
+              "seed": 4127013,
+              "params": {
+                "a": 970,
+                "b": 471,
+                "pa": 1,
+                "pb": 2,
+                "op": 0
+              },
+              "exercise": "9,7 + 4,71 = ?",
+              "answer": {
+                "kind": "decimal",
+                "value": "14.41"
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "5.68"
+                  },
+                  "error": "alinea-a-la-derecha",
+                  "feedback": "Alinea las comas, no las últimas cifras."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "14.51"
+                  },
+                  "error": "decima-de-mas",
+                  "feedback": "Revisa los décimos: te sobra uno."
+                },
+                {
+                  "value": {
+                    "kind": "decimal",
+                    "value": "14.31"
+                  },
+                  "error": "decima-de-menos",
+                  "feedback": "Revisa los décimos: te falta uno."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "Diego compró 9,7 kg de papa y 4,71 kg de camote. ¿Cuántos kilogramos compró en total?",
+              "hints": [
+                "Escribe los números uno debajo del otro, con las comas alineadas.",
+                "Completa con ceros para que tengan las mismas cifras decimales: 9,70 y 4,71."
+              ],
+              "explanation": "Alineo las comas: 9,70 + 4,71 = **14,41**."
+            }
+          ],
+          "rules": {
+            "hints": false,
+            "max_attempts": 1,
+            "explanation": "after-section",
+            "feedback": false
+          }
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-08T23:04:38.970637Z",
+  "review_note": null
+}

@@ -1,0 +1,10 @@
+{
+  "name": "nutqu-learning-portal",
+  "private": true,
+  "type": "module",
+  "description": "Portal de práctica de nutqu: sitio estático, sin compilación ni dependencias.",
+  "scripts": {
+    "test": "node --check js/app.js && node --test 'tests/*.test.mjs'",
+    "start": "python3 -m http.server 8000"
+  }
+}

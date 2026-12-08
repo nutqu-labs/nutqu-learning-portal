@@ -1,0 +1,834 @@
+{
+  "schema_version": "1.0",
+  "id": "demo-dos-ordinales",
+  "version": 1,
+  "status": "published",
+  "kind": "practice",
+  "title": "Números ordinales",
+  "subject": "math",
+  "learner_alias": "demo-dos",
+  "skill_ids": [
+    "math.cantidad.g2.ordinales"
+  ],
+  "units": [
+    {
+      "id": "demo-dos-ordinales-v1",
+      "design_id": "demo-dos-ordinales-v1",
+      "title": "Números ordinales",
+      "skill_ids": [
+        "math.cantidad.g2.ordinales"
+      ],
+      "sections": [
+        {
+          "kind": "explanation",
+          "body": "Los **ordinales** dicen el lugar que ocupa algo en una fila:\nprimero, segundo, tercero, cuarto, quinto, sexto, séptimo, octavo, noveno, **décimo**.\nDel 11 al 19 juntamos *décimo* con el ordinal que sigue: decimoprimero (11.º), decimosegundo (12.º)…\nTambién se dice undécimo y duodécimo. El 20.º es **vigésimo**.\nEjemplo: en una fila de niños, el que está en el lugar 3 es el **tercero**.\n",
+          "items": [],
+          "rules": {
+            "hints": false,
+            "max_attempts": 1,
+            "explanation": "always",
+            "feedback": false
+          }
+        },
+        {
+          "kind": "guided-example",
+          "body": null,
+          "items": [
+            {
+              "id": "ordinales-1-9195001",
+              "skill_id": "math.cantidad.g2.ordinales",
+              "difficulty": 1,
+              "seed": 9195001,
+              "params": {
+                "pos": 5,
+                "q": 0
+              },
+              "exercise": "Lugar 5 = ?",
+              "answer": {
+                "kind": "text",
+                "value": "quinto",
+                "accepted": [
+                  "5.º",
+                  "5°",
+                  "5º"
+                ]
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "cuarto",
+                    "accepted": []
+                  },
+                  "error": "conteo-de-menos",
+                  "feedback": "Casi. Te faltó uno: vuelve a contar con calma."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "cinco",
+                    "accepted": []
+                  },
+                  "error": "confunde-con-cardinal",
+                  "feedback": "Esa palabra sirve para contar cuántos hay. Para decir el lugar se usa otra."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "sexto",
+                    "accepted": []
+                  },
+                  "error": "conteo-de-mas",
+                  "feedback": "Casi. Te pasaste por uno: vuelve a contar con calma."
+                }
+              ],
+              "response": "choice",
+              "figure": null,
+              "stem": "En la carrera del colegio, Yaku llegó en el puesto 5. ¿Cómo se dice ese lugar con palabras?",
+              "hints": [
+                "Los lugares se dicen con palabras distintas a las de contar.",
+                "Nombra los lugares en orden hasta llegar al 5."
+              ],
+              "explanation": "El lugar 5 se dice **quinto**."
+            }
+          ],
+          "rules": {
+            "hints": true,
+            "max_attempts": 3,
+            "explanation": "always",
+            "feedback": true
+          }
+        },
+        {
+          "kind": "practice",
+          "body": null,
+          "items": [
+            {
+              "id": "ordinales-1-9195002",
+              "skill_id": "math.cantidad.g2.ordinales",
+              "difficulty": 1,
+              "seed": 9195002,
+              "params": {
+                "pos": 1,
+                "q": 0
+              },
+              "exercise": "Lugar 1 = ?",
+              "answer": {
+                "kind": "text",
+                "value": "primero",
+                "accepted": [
+                  "1.º",
+                  "1°",
+                  "1º",
+                  "primer"
+                ]
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "uno",
+                    "accepted": []
+                  },
+                  "error": "confunde-con-cardinal",
+                  "feedback": "Esa palabra sirve para contar cuántos hay. Para decir el lugar se usa otra."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "segundo",
+                    "accepted": []
+                  },
+                  "error": "conteo-de-mas",
+                  "feedback": "Casi. Te pasaste por uno: vuelve a contar con calma."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "tercero",
+                    "accepted": []
+                  },
+                  "error": "salta-un-lugar",
+                  "feedback": "Te saltaste un lugar: nómbralos uno por uno."
+                }
+              ],
+              "response": "choice",
+              "figure": null,
+              "stem": "En la carrera del colegio, Diego llegó en el puesto 1. ¿Cómo se dice ese lugar con palabras?",
+              "hints": [
+                "Los lugares se dicen con palabras distintas a las de contar.",
+                "Nombra los lugares en orden hasta llegar al 1."
+              ],
+              "explanation": "El lugar 1 se dice **primero**."
+            },
+            {
+              "id": "ordinales-1-9195004",
+              "skill_id": "math.cantidad.g2.ordinales",
+              "difficulty": 1,
+              "seed": 9195004,
+              "params": {
+                "pos": 2,
+                "q": 0
+              },
+              "exercise": "Lugar 2 = ?",
+              "answer": {
+                "kind": "text",
+                "value": "segundo",
+                "accepted": [
+                  "2.º",
+                  "2°",
+                  "2º"
+                ]
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "primero",
+                    "accepted": []
+                  },
+                  "error": "conteo-de-menos",
+                  "feedback": "Casi. Te faltó uno: vuelve a contar con calma."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "dos",
+                    "accepted": []
+                  },
+                  "error": "confunde-con-cardinal",
+                  "feedback": "Esa palabra sirve para contar cuántos hay. Para decir el lugar se usa otra."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "tercero",
+                    "accepted": []
+                  },
+                  "error": "conteo-de-mas",
+                  "feedback": "Casi. Te pasaste por uno: vuelve a contar con calma."
+                }
+              ],
+              "response": "choice",
+              "figure": null,
+              "stem": "En la carrera del colegio, Camila llegó en el puesto 2. ¿Cómo se dice ese lugar con palabras?",
+              "hints": [
+                "Los lugares se dicen con palabras distintas a las de contar.",
+                "Nombra los lugares en orden hasta llegar al 2."
+              ],
+              "explanation": "El lugar 2 se dice **segundo**."
+            },
+            {
+              "id": "ordinales-1-9195005",
+              "skill_id": "math.cantidad.g2.ordinales",
+              "difficulty": 1,
+              "seed": 9195005,
+              "params": {
+                "pos": 7,
+                "q": 0
+              },
+              "exercise": "Lugar 7 = ?",
+              "answer": {
+                "kind": "text",
+                "value": "séptimo",
+                "accepted": [
+                  "7.º",
+                  "7°",
+                  "7º",
+                  "septimo"
+                ]
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "sexto",
+                    "accepted": []
+                  },
+                  "error": "conteo-de-menos",
+                  "feedback": "Casi. Te faltó uno: vuelve a contar con calma."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "siete",
+                    "accepted": []
+                  },
+                  "error": "confunde-con-cardinal",
+                  "feedback": "Esa palabra sirve para contar cuántos hay. Para decir el lugar se usa otra."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "octavo",
+                    "accepted": []
+                  },
+                  "error": "conteo-de-mas",
+                  "feedback": "Casi. Te pasaste por uno: vuelve a contar con calma."
+                }
+              ],
+              "response": "choice",
+              "figure": null,
+              "stem": "En la carrera del colegio, Diego llegó en el puesto 7. ¿Cómo se dice ese lugar con palabras?",
+              "hints": [
+                "Los lugares se dicen con palabras distintas a las de contar.",
+                "Nombra los lugares en orden hasta llegar al 7."
+              ],
+              "explanation": "El lugar 7 se dice **séptimo**."
+            },
+            {
+              "id": "ordinales-2-9195006",
+              "skill_id": "math.cantidad.g2.ordinales",
+              "difficulty": 2,
+              "seed": 9195006,
+              "params": {
+                "pos": 14,
+                "q": 0
+              },
+              "exercise": "Lugar 14 = ?",
+              "answer": {
+                "kind": "text",
+                "value": "decimocuarto",
+                "accepted": [
+                  "14.º",
+                  "14°",
+                  "14º",
+                  "decimo cuarto",
+                  "décimo cuarto"
+                ]
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "decimotercero",
+                    "accepted": []
+                  },
+                  "error": "conteo-de-menos",
+                  "feedback": "Casi. Te faltó uno: vuelve a contar con calma."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "catorce",
+                    "accepted": []
+                  },
+                  "error": "confunde-con-cardinal",
+                  "feedback": "Esa palabra sirve para contar cuántos hay. Para decir el lugar se usa otra."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "decimoquinto",
+                    "accepted": []
+                  },
+                  "error": "conteo-de-mas",
+                  "feedback": "Casi. Te pasaste por uno: vuelve a contar con calma."
+                }
+              ],
+              "response": "choice",
+              "figure": null,
+              "stem": "En la carrera del colegio, Diego llegó en el puesto 14. ¿Cómo se dice ese lugar con palabras?",
+              "hints": [
+                "Los lugares se dicen con palabras distintas a las de contar.",
+                "Nombra los lugares en orden hasta llegar al 14."
+              ],
+              "explanation": "El lugar 14 se dice **decimocuarto**."
+            },
+            {
+              "id": "ordinales-2-9195007",
+              "skill_id": "math.cantidad.g2.ordinales",
+              "difficulty": 2,
+              "seed": 9195007,
+              "params": {
+                "pos": 17,
+                "q": 0
+              },
+              "exercise": "Lugar 17 = ?",
+              "answer": {
+                "kind": "text",
+                "value": "decimoséptimo",
+                "accepted": [
+                  "17.º",
+                  "17°",
+                  "17º",
+                  "decimo septimo",
+                  "decimoseptimo",
+                  "décimo séptimo"
+                ]
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "decimosexto",
+                    "accepted": []
+                  },
+                  "error": "conteo-de-menos",
+                  "feedback": "Casi. Te faltó uno: vuelve a contar con calma."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "diecisiete",
+                    "accepted": []
+                  },
+                  "error": "confunde-con-cardinal",
+                  "feedback": "Esa palabra sirve para contar cuántos hay. Para decir el lugar se usa otra."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "decimoctavo",
+                    "accepted": []
+                  },
+                  "error": "conteo-de-mas",
+                  "feedback": "Casi. Te pasaste por uno: vuelve a contar con calma."
+                }
+              ],
+              "response": "choice",
+              "figure": null,
+              "stem": "En la carrera del colegio, Luciana llegó en el puesto 17. ¿Cómo se dice ese lugar con palabras?",
+              "hints": [
+                "Los lugares se dicen con palabras distintas a las de contar.",
+                "Nombra los lugares en orden hasta llegar al 17."
+              ],
+              "explanation": "El lugar 17 se dice **decimoséptimo**."
+            },
+            {
+              "id": "ordinales-2-9195008",
+              "skill_id": "math.cantidad.g2.ordinales",
+              "difficulty": 2,
+              "seed": 9195008,
+              "params": {
+                "pos": 12,
+                "q": 0
+              },
+              "exercise": "Lugar 12 = ?",
+              "answer": {
+                "kind": "text",
+                "value": "decimosegundo",
+                "accepted": [
+                  "12.º",
+                  "12°",
+                  "12º",
+                  "decimo segundo",
+                  "duodécimo",
+                  "décimo segundo"
+                ]
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "decimoprimero",
+                    "accepted": []
+                  },
+                  "error": "conteo-de-menos",
+                  "feedback": "Casi. Te faltó uno: vuelve a contar con calma."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "doce",
+                    "accepted": []
+                  },
+                  "error": "confunde-con-cardinal",
+                  "feedback": "Esa palabra sirve para contar cuántos hay. Para decir el lugar se usa otra."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "decimotercero",
+                    "accepted": []
+                  },
+                  "error": "conteo-de-mas",
+                  "feedback": "Casi. Te pasaste por uno: vuelve a contar con calma."
+                }
+              ],
+              "response": "choice",
+              "figure": null,
+              "stem": "En la carrera del colegio, Yaku llegó en el puesto 12. ¿Cómo se dice ese lugar con palabras?",
+              "hints": [
+                "Los lugares se dicen con palabras distintas a las de contar.",
+                "Nombra los lugares en orden hasta llegar al 12."
+              ],
+              "explanation": "El lugar 12 se dice **decimosegundo**."
+            },
+            {
+              "id": "ordinales-3-9195009",
+              "skill_id": "math.cantidad.g2.ordinales",
+              "difficulty": 3,
+              "seed": 9195009,
+              "params": {
+                "pos": 6,
+                "q": 1
+              },
+              "exercise": "Delante hay 5: lugar = ?",
+              "answer": {
+                "kind": "text",
+                "value": "sexto",
+                "accepted": [
+                  "6.º",
+                  "6°",
+                  "6º"
+                ]
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "quinto",
+                    "accepted": []
+                  },
+                  "error": "olvida-contarse",
+                  "feedback": "No te olvides de contar también al niño de la pregunta."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "seis",
+                    "accepted": []
+                  },
+                  "error": "confunde-con-cardinal",
+                  "feedback": "Esa palabra sirve para contar cuántos hay. Para decir el lugar se usa otra."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "séptimo",
+                    "accepted": []
+                  },
+                  "error": "conteo-de-mas",
+                  "feedback": "Casi. Te pasaste por uno: vuelve a contar con calma."
+                }
+              ],
+              "response": "choice",
+              "figure": null,
+              "stem": "En una fila, delante de Camila hay 5 niños. ¿En qué lugar de la fila está Camila?",
+              "hints": [
+                "Cuenta a los niños de adelante y luego a quien está en la pregunta.",
+                "Si delante hay 5, es el que sigue."
+              ],
+              "explanation": "Delante hay 5; el que sigue está en el lugar 5 + 1 = 6: **sexto**."
+            },
+            {
+              "id": "ordinales-3-9195010",
+              "skill_id": "math.cantidad.g2.ordinales",
+              "difficulty": 3,
+              "seed": 9195010,
+              "params": {
+                "pos": 19,
+                "q": 1
+              },
+              "exercise": "Delante hay 18: lugar = ?",
+              "answer": {
+                "kind": "text",
+                "value": "decimonoveno",
+                "accepted": [
+                  "19.º",
+                  "19°",
+                  "19º",
+                  "decimo noveno",
+                  "décimo noveno"
+                ]
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "decimoctavo",
+                    "accepted": []
+                  },
+                  "error": "olvida-contarse",
+                  "feedback": "No te olvides de contar también al niño de la pregunta."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "diecinueve",
+                    "accepted": []
+                  },
+                  "error": "confunde-con-cardinal",
+                  "feedback": "Esa palabra sirve para contar cuántos hay. Para decir el lugar se usa otra."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "vigésimo",
+                    "accepted": []
+                  },
+                  "error": "conteo-de-mas",
+                  "feedback": "Casi. Te pasaste por uno: vuelve a contar con calma."
+                }
+              ],
+              "response": "choice",
+              "figure": null,
+              "stem": "En una fila, delante de Lucas hay 18 niños. ¿En qué lugar de la fila está Lucas?",
+              "hints": [
+                "Cuenta a los niños de adelante y luego a quien está en la pregunta.",
+                "Si delante hay 18, es el que sigue."
+              ],
+              "explanation": "Delante hay 18; el que sigue está en el lugar 18 + 1 = 19: **decimonoveno**."
+            }
+          ],
+          "rules": {
+            "hints": true,
+            "max_attempts": 2,
+            "explanation": "after-attempts",
+            "feedback": true
+          }
+        },
+        {
+          "kind": "quiz",
+          "body": null,
+          "items": [
+            {
+              "id": "ordinales-2-9195011",
+              "skill_id": "math.cantidad.g2.ordinales",
+              "difficulty": 2,
+              "seed": 9195011,
+              "params": {
+                "pos": 13,
+                "q": 0
+              },
+              "exercise": "Lugar 13 = ?",
+              "answer": {
+                "kind": "text",
+                "value": "decimotercero",
+                "accepted": [
+                  "13.º",
+                  "13°",
+                  "13º",
+                  "decimo tercero",
+                  "décimo tercero"
+                ]
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "decimosegundo",
+                    "accepted": []
+                  },
+                  "error": "conteo-de-menos",
+                  "feedback": "Casi. Te faltó uno: vuelve a contar con calma."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "trece",
+                    "accepted": []
+                  },
+                  "error": "confunde-con-cardinal",
+                  "feedback": "Esa palabra sirve para contar cuántos hay. Para decir el lugar se usa otra."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "decimocuarto",
+                    "accepted": []
+                  },
+                  "error": "conteo-de-mas",
+                  "feedback": "Casi. Te pasaste por uno: vuelve a contar con calma."
+                }
+              ],
+              "response": "choice",
+              "figure": null,
+              "stem": "En la carrera del colegio, Diego llegó en el puesto 13. ¿Cómo se dice ese lugar con palabras?",
+              "hints": [
+                "Los lugares se dicen con palabras distintas a las de contar.",
+                "Nombra los lugares en orden hasta llegar al 13."
+              ],
+              "explanation": "El lugar 13 se dice **decimotercero**."
+            },
+            {
+              "id": "ordinales-2-9195012",
+              "skill_id": "math.cantidad.g2.ordinales",
+              "difficulty": 2,
+              "seed": 9195012,
+              "params": {
+                "pos": 19,
+                "q": 0
+              },
+              "exercise": "Lugar 19 = ?",
+              "answer": {
+                "kind": "text",
+                "value": "decimonoveno",
+                "accepted": [
+                  "19.º",
+                  "19°",
+                  "19º",
+                  "decimo noveno",
+                  "décimo noveno"
+                ]
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "decimoctavo",
+                    "accepted": []
+                  },
+                  "error": "conteo-de-menos",
+                  "feedback": "Casi. Te faltó uno: vuelve a contar con calma."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "diecinueve",
+                    "accepted": []
+                  },
+                  "error": "confunde-con-cardinal",
+                  "feedback": "Esa palabra sirve para contar cuántos hay. Para decir el lugar se usa otra."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "vigésimo",
+                    "accepted": []
+                  },
+                  "error": "conteo-de-mas",
+                  "feedback": "Casi. Te pasaste por uno: vuelve a contar con calma."
+                }
+              ],
+              "response": "choice",
+              "figure": null,
+              "stem": "En la carrera del colegio, Diego llegó en el puesto 19. ¿Cómo se dice ese lugar con palabras?",
+              "hints": [
+                "Los lugares se dicen con palabras distintas a las de contar.",
+                "Nombra los lugares en orden hasta llegar al 19."
+              ],
+              "explanation": "El lugar 19 se dice **decimonoveno**."
+            },
+            {
+              "id": "ordinales-2-9195014",
+              "skill_id": "math.cantidad.g2.ordinales",
+              "difficulty": 2,
+              "seed": 9195014,
+              "params": {
+                "pos": 20,
+                "q": 0
+              },
+              "exercise": "Lugar 20 = ?",
+              "answer": {
+                "kind": "text",
+                "value": "vigésimo",
+                "accepted": [
+                  "20.º",
+                  "20°",
+                  "20º",
+                  "vigesimo"
+                ]
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "decimonoveno",
+                    "accepted": []
+                  },
+                  "error": "conteo-de-menos",
+                  "feedback": "Casi. Te faltó uno: vuelve a contar con calma."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "veinte",
+                    "accepted": []
+                  },
+                  "error": "confunde-con-cardinal",
+                  "feedback": "Esa palabra sirve para contar cuántos hay. Para decir el lugar se usa otra."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "decimoctavo",
+                    "accepted": []
+                  },
+                  "error": "salta-un-lugar",
+                  "feedback": "Te saltaste un lugar: nómbralos uno por uno."
+                }
+              ],
+              "response": "choice",
+              "figure": null,
+              "stem": "En la carrera del colegio, Thiago llegó en el puesto 20. ¿Cómo se dice ese lugar con palabras?",
+              "hints": [
+                "Los lugares se dicen con palabras distintas a las de contar.",
+                "Nombra los lugares en orden hasta llegar al 20."
+              ],
+              "explanation": "El lugar 20 se dice **vigésimo**."
+            },
+            {
+              "id": "ordinales-2-9195016",
+              "skill_id": "math.cantidad.g2.ordinales",
+              "difficulty": 2,
+              "seed": 9195016,
+              "params": {
+                "pos": 16,
+                "q": 0
+              },
+              "exercise": "Lugar 16 = ?",
+              "answer": {
+                "kind": "text",
+                "value": "decimosexto",
+                "accepted": [
+                  "16.º",
+                  "16°",
+                  "16º",
+                  "decimo sexto",
+                  "décimo sexto"
+                ]
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "decimoquinto",
+                    "accepted": []
+                  },
+                  "error": "conteo-de-menos",
+                  "feedback": "Casi. Te faltó uno: vuelve a contar con calma."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "dieciséis",
+                    "accepted": []
+                  },
+                  "error": "confunde-con-cardinal",
+                  "feedback": "Esa palabra sirve para contar cuántos hay. Para decir el lugar se usa otra."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "decimoséptimo",
+                    "accepted": []
+                  },
+                  "error": "conteo-de-mas",
+                  "feedback": "Casi. Te pasaste por uno: vuelve a contar con calma."
+                }
+              ],
+              "response": "choice",
+              "figure": null,
+              "stem": "En la carrera del colegio, Sofía llegó en el puesto 16. ¿Cómo se dice ese lugar con palabras?",
+              "hints": [
+                "Los lugares se dicen con palabras distintas a las de contar.",
+                "Nombra los lugares en orden hasta llegar al 16."
+              ],
+              "explanation": "El lugar 16 se dice **decimosexto**."
+            }
+          ],
+          "rules": {
+            "hints": false,
+            "max_attempts": 1,
+            "explanation": "after-section",
+            "feedback": false
+          }
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-08T23:04:38.341335Z",
+  "review_note": null
+}

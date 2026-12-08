@@ -1,0 +1,713 @@
+{
+  "schema_version": "1.0",
+  "id": "demo-dos-suma-con-canje",
+  "version": 1,
+  "status": "published",
+  "kind": "practice",
+  "title": "Suma con canje (llevando)",
+  "subject": "math",
+  "learner_alias": "demo-dos",
+  "skill_ids": [
+    "math.cantidad.g2.suma-con-canje"
+  ],
+  "units": [
+    {
+      "id": "demo-dos-suma-con-canje-v1",
+      "design_id": "demo-dos-suma-con-canje-v1",
+      "title": "Suma con canje (llevando)",
+      "skill_ids": [
+        "math.cantidad.g2.suma-con-canje"
+      ],
+      "sections": [
+        {
+          "kind": "explanation",
+          "body": "Cuando las unidades suman 10 o más, formamos una **decena** y la llevamos a la columna de las decenas.\nEjemplo: 27 + 18 → 7 + 8 = 15. Escribimos **5** y llevamos **1**.\nDecenas: 2 + 1 + 1 (la que llevamos) = 4 → **45**.\n**Reto:** si las decenas también pasan de 9, llevamos 1 a las **centenas**.\nEjemplo: 65 + 65 → unidades 5 + 5 = 10, escribimos **0** y llevamos 1.\nDecenas: 6 + 6 + 1 = 13, escribimos **3** y llevamos 1. Centenas: **1** → **130**.\n",
+          "items": [],
+          "rules": {
+            "hints": false,
+            "max_attempts": 1,
+            "explanation": "always",
+            "feedback": false
+          }
+        },
+        {
+          "kind": "guided-example",
+          "body": null,
+          "items": [
+            {
+              "id": "suma-con-canje-1-8518001",
+              "skill_id": "math.cantidad.g2.suma-con-canje",
+              "difficulty": 1,
+              "seed": 8518001,
+              "params": {
+                "a": 78,
+                "b": 7
+              },
+              "exercise": "78 + 7 = ?",
+              "answer": {
+                "kind": "integer",
+                "value": 85
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 75
+                  },
+                  "error": "olvida-llevar",
+                  "feedback": "Las unidades suman 10 o más: ¿llevaste 1 a las decenas?"
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 715
+                  },
+                  "error": "escribe-la-suma-completa",
+                  "feedback": "En cada columna se escribe una sola cifra; si pasa de 9, llevas 1."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 95
+                  },
+                  "error": "lleva-de-mas",
+                  "feedback": "Sumaste de más en las decenas: la decena que llevas se suma una sola vez."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "Sofía tiene 78 figuritas del Mundial y compra un sobre con 7. ¿Cuántas figuritas tiene ahora?",
+              "hints": [
+                "Empieza por las unidades. Si pasan de 9, formas una decena.",
+                "8 + 7 = 15: escribe 5 y lleva 1 a las decenas."
+              ],
+              "explanation": "Unidades: 8 + 7 = 15 → escribo **5** y llevo **1** a las decenas. Decenas: 7 + 0 + 1 = **8**. Resultado: **85**."
+            }
+          ],
+          "rules": {
+            "hints": true,
+            "max_attempts": 3,
+            "explanation": "always",
+            "feedback": true
+          }
+        },
+        {
+          "kind": "practice",
+          "body": null,
+          "items": [
+            {
+              "id": "suma-con-canje-1-8518002",
+              "skill_id": "math.cantidad.g2.suma-con-canje",
+              "difficulty": 1,
+              "seed": 8518002,
+              "params": {
+                "a": 47,
+                "b": 8
+              },
+              "exercise": "47 + 8 = ?",
+              "answer": {
+                "kind": "integer",
+                "value": 55
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 45
+                  },
+                  "error": "olvida-llevar",
+                  "feedback": "Las unidades suman 10 o más: ¿llevaste 1 a las decenas?"
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 415
+                  },
+                  "error": "escribe-la-suma-completa",
+                  "feedback": "En cada columna se escribe una sola cifra; si pasa de 9, llevas 1."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 65
+                  },
+                  "error": "lleva-de-mas",
+                  "feedback": "Sumaste de más en las decenas: la decena que llevas se suma una sola vez."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "En el salón de Killa juntaron 47 botellas para reciclar el lunes y 8 el martes. ¿Cuántas botellas juntaron?",
+              "hints": [
+                "Empieza por las unidades. Si pasan de 9, formas una decena.",
+                "7 + 8 = 15: escribe 5 y lleva 1 a las decenas."
+              ],
+              "explanation": "Unidades: 7 + 8 = 15 → escribo **5** y llevo **1** a las decenas. Decenas: 4 + 0 + 1 = **5**. Resultado: **55**."
+            },
+            {
+              "id": "suma-con-canje-1-8518003",
+              "skill_id": "math.cantidad.g2.suma-con-canje",
+              "difficulty": 1,
+              "seed": 8518003,
+              "params": {
+                "a": 22,
+                "b": 9
+              },
+              "exercise": "22 + 9 = ?",
+              "answer": {
+                "kind": "integer",
+                "value": 31
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 21
+                  },
+                  "error": "olvida-llevar",
+                  "feedback": "Las unidades suman 10 o más: ¿llevaste 1 a las decenas?"
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 211
+                  },
+                  "error": "escribe-la-suma-completa",
+                  "feedback": "En cada columna se escribe una sola cifra; si pasa de 9, llevas 1."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 41
+                  },
+                  "error": "lleva-de-mas",
+                  "feedback": "Sumaste de más en las decenas: la decena que llevas se suma una sola vez."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "Diego tiene 22 figuritas del Mundial y compra un sobre con 9. ¿Cuántas figuritas tiene ahora?",
+              "hints": [
+                "Empieza por las unidades. Si pasan de 9, formas una decena.",
+                "2 + 9 = 11: escribe 1 y lleva 1 a las decenas."
+              ],
+              "explanation": "Unidades: 2 + 9 = 11 → escribo **1** y llevo **1** a las decenas. Decenas: 2 + 0 + 1 = **3**. Resultado: **31**."
+            },
+            {
+              "id": "suma-con-canje-1-8518004",
+              "skill_id": "math.cantidad.g2.suma-con-canje",
+              "difficulty": 1,
+              "seed": 8518004,
+              "params": {
+                "a": 73,
+                "b": 7
+              },
+              "exercise": "73 + 7 = ?",
+              "answer": {
+                "kind": "integer",
+                "value": 80
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 70
+                  },
+                  "error": "olvida-llevar",
+                  "feedback": "Las unidades suman 10 o más: ¿llevaste 1 a las decenas?"
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 710
+                  },
+                  "error": "escribe-la-suma-completa",
+                  "feedback": "En cada columna se escribe una sola cifra; si pasa de 9, llevas 1."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 90
+                  },
+                  "error": "lleva-de-mas",
+                  "feedback": "Sumaste de más en las decenas: la decena que llevas se suma una sola vez."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "En el salón de Lucas juntaron 73 botellas para reciclar el lunes y 7 el martes. ¿Cuántas botellas juntaron?",
+              "hints": [
+                "Empieza por las unidades. Si pasan de 9, formas una decena.",
+                "3 + 7 = 10: escribe 0 y lleva 1 a las decenas."
+              ],
+              "explanation": "Unidades: 3 + 7 = 10 → escribo **0** y llevo **1** a las decenas. Decenas: 7 + 0 + 1 = **8**. Resultado: **80**."
+            },
+            {
+              "id": "suma-con-canje-2-8518005",
+              "skill_id": "math.cantidad.g2.suma-con-canje",
+              "difficulty": 2,
+              "seed": 8518005,
+              "params": {
+                "a": 22,
+                "b": 48
+              },
+              "exercise": "22 + 48 = ?",
+              "answer": {
+                "kind": "integer",
+                "value": 70
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 60
+                  },
+                  "error": "olvida-llevar",
+                  "feedback": "Las unidades suman 10 o más: ¿llevaste 1 a las decenas?"
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 610
+                  },
+                  "error": "escribe-la-suma-completa",
+                  "feedback": "En cada columna se escribe una sola cifra; si pasa de 9, llevas 1."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 80
+                  },
+                  "error": "lleva-de-mas",
+                  "feedback": "Sumaste de más en las decenas: la decena que llevas se suma una sola vez."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "En el salón de Mateo juntaron 22 botellas para reciclar el lunes y 48 el martes. ¿Cuántas botellas juntaron?",
+              "hints": [
+                "Empieza por las unidades. Si pasan de 9, formas una decena.",
+                "2 + 8 = 10: escribe 0 y lleva 1 a las decenas."
+              ],
+              "explanation": "Unidades: 2 + 8 = 10 → escribo **0** y llevo **1** a las decenas. Decenas: 2 + 4 + 1 = **7**. Resultado: **70**."
+            },
+            {
+              "id": "suma-con-canje-2-8518006",
+              "skill_id": "math.cantidad.g2.suma-con-canje",
+              "difficulty": 2,
+              "seed": 8518006,
+              "params": {
+                "a": 78,
+                "b": 18
+              },
+              "exercise": "78 + 18 = ?",
+              "answer": {
+                "kind": "integer",
+                "value": 96
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 86
+                  },
+                  "error": "olvida-llevar",
+                  "feedback": "Las unidades suman 10 o más: ¿llevaste 1 a las decenas?"
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 816
+                  },
+                  "error": "escribe-la-suma-completa",
+                  "feedback": "En cada columna se escribe una sola cifra; si pasa de 9, llevas 1."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 106
+                  },
+                  "error": "lleva-de-mas",
+                  "feedback": "Sumaste de más en las decenas: la decena que llevas se suma una sola vez."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "Camila tiene 78 figuritas del Mundial y compra un sobre con 18. ¿Cuántas figuritas tiene ahora?",
+              "hints": [
+                "Empieza por las unidades. Si pasan de 9, formas una decena.",
+                "8 + 8 = 16: escribe 6 y lleva 1 a las decenas."
+              ],
+              "explanation": "Unidades: 8 + 8 = 16 → escribo **6** y llevo **1** a las decenas. Decenas: 7 + 1 + 1 = **9**. Resultado: **96**."
+            },
+            {
+              "id": "suma-con-canje-2-8518007",
+              "skill_id": "math.cantidad.g2.suma-con-canje",
+              "difficulty": 2,
+              "seed": 8518007,
+              "params": {
+                "a": 39,
+                "b": 32
+              },
+              "exercise": "39 + 32 = ?",
+              "answer": {
+                "kind": "integer",
+                "value": 71
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 61
+                  },
+                  "error": "olvida-llevar",
+                  "feedback": "Las unidades suman 10 o más: ¿llevaste 1 a las decenas?"
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 611
+                  },
+                  "error": "escribe-la-suma-completa",
+                  "feedback": "En cada columna se escribe una sola cifra; si pasa de 9, llevas 1."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 81
+                  },
+                  "error": "lleva-de-mas",
+                  "feedback": "Sumaste de más en las decenas: la decena que llevas se suma una sola vez."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "Thiago tiene 39 figuritas del Mundial y compra un sobre con 32. ¿Cuántas figuritas tiene ahora?",
+              "hints": [
+                "Empieza por las unidades. Si pasan de 9, formas una decena.",
+                "9 + 2 = 11: escribe 1 y lleva 1 a las decenas."
+              ],
+              "explanation": "Unidades: 9 + 2 = 11 → escribo **1** y llevo **1** a las decenas. Decenas: 3 + 3 + 1 = **7**. Resultado: **71**."
+            },
+            {
+              "id": "suma-con-canje-3-8518008",
+              "skill_id": "math.cantidad.g2.suma-con-canje",
+              "difficulty": 3,
+              "seed": 8518008,
+              "params": {
+                "a": 27,
+                "b": 73
+              },
+              "exercise": "27 + 73 = ?",
+              "answer": {
+                "kind": "integer",
+                "value": 100
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 90
+                  },
+                  "error": "olvida-llevar",
+                  "feedback": "Las unidades suman 10 o más: ¿llevaste 1 a las decenas?"
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 910
+                  },
+                  "error": "escribe-la-suma-completa",
+                  "feedback": "En cada columna se escribe una sola cifra; si pasa de 9, llevas 1."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 110
+                  },
+                  "error": "lleva-de-mas",
+                  "feedback": "Sumaste de más en las decenas: la decena que llevas se suma una sola vez."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "Lucas tiene 27 figuritas del Mundial y compra un sobre con 73. ¿Cuántas figuritas tiene ahora?",
+              "hints": [
+                "Empieza por las unidades. Si pasan de 9, formas una decena.",
+                "7 + 3 = 10: escribe 0 y lleva 1 a las decenas.",
+                "En las decenas también pasa de 9: 2 + 7 + 1 = 10. Escribe 0 y lleva 1 a las centenas."
+              ],
+              "explanation": "Unidades: 7 + 3 = 10 → escribo **0** y llevo **1** a las decenas. Decenas: 2 + 7 + 1 = 10 → escribo **0** y llevo **1** a las centenas. Centenas: bajo el **1** que llevé. Resultado: **100**."
+            },
+            {
+              "id": "suma-con-canje-3-8518009",
+              "skill_id": "math.cantidad.g2.suma-con-canje",
+              "difficulty": 3,
+              "seed": 8518009,
+              "params": {
+                "a": 39,
+                "b": 74
+              },
+              "exercise": "39 + 74 = ?",
+              "answer": {
+                "kind": "integer",
+                "value": 113
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 103
+                  },
+                  "error": "olvida-llevar",
+                  "feedback": "Las unidades suman 10 o más: ¿llevaste 1 a las decenas?"
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 1013
+                  },
+                  "error": "escribe-la-suma-completa",
+                  "feedback": "En cada columna se escribe una sola cifra; si pasa de 9, llevas 1."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 123
+                  },
+                  "error": "lleva-de-mas",
+                  "feedback": "Sumaste de más en las decenas: la decena que llevas se suma una sola vez."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "Sofía tiene 39 figuritas del Mundial y compra un sobre con 74. ¿Cuántas figuritas tiene ahora?",
+              "hints": [
+                "Empieza por las unidades. Si pasan de 9, formas una decena.",
+                "9 + 4 = 13: escribe 3 y lleva 1 a las decenas.",
+                "En las decenas también pasa de 9: 3 + 7 + 1 = 11. Escribe 1 y lleva 1 a las centenas."
+              ],
+              "explanation": "Unidades: 9 + 4 = 13 → escribo **3** y llevo **1** a las decenas. Decenas: 3 + 7 + 1 = 11 → escribo **1** y llevo **1** a las centenas. Centenas: bajo el **1** que llevé. Resultado: **113**."
+            }
+          ],
+          "rules": {
+            "hints": true,
+            "max_attempts": 2,
+            "explanation": "after-attempts",
+            "feedback": true
+          }
+        },
+        {
+          "kind": "quiz",
+          "body": null,
+          "items": [
+            {
+              "id": "suma-con-canje-2-8518010",
+              "skill_id": "math.cantidad.g2.suma-con-canje",
+              "difficulty": 2,
+              "seed": 8518010,
+              "params": {
+                "a": 14,
+                "b": 47
+              },
+              "exercise": "14 + 47 = ?",
+              "answer": {
+                "kind": "integer",
+                "value": 61
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 51
+                  },
+                  "error": "olvida-llevar",
+                  "feedback": "Las unidades suman 10 o más: ¿llevaste 1 a las decenas?"
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 511
+                  },
+                  "error": "escribe-la-suma-completa",
+                  "feedback": "En cada columna se escribe una sola cifra; si pasa de 9, llevas 1."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 71
+                  },
+                  "error": "lleva-de-mas",
+                  "feedback": "Sumaste de más en las decenas: la decena que llevas se suma una sola vez."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "En la feria del colegio vendieron 14 empanadas en la mañana y 47 en la tarde. ¿Cuántas empanadas vendieron en total?",
+              "hints": [
+                "Empieza por las unidades. Si pasan de 9, formas una decena.",
+                "4 + 7 = 11: escribe 1 y lleva 1 a las decenas."
+              ],
+              "explanation": "Unidades: 4 + 7 = 11 → escribo **1** y llevo **1** a las decenas. Decenas: 1 + 4 + 1 = **6**. Resultado: **61**."
+            },
+            {
+              "id": "suma-con-canje-2-8518011",
+              "skill_id": "math.cantidad.g2.suma-con-canje",
+              "difficulty": 2,
+              "seed": 8518011,
+              "params": {
+                "a": 22,
+                "b": 18
+              },
+              "exercise": "22 + 18 = ?",
+              "answer": {
+                "kind": "integer",
+                "value": 40
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 30
+                  },
+                  "error": "olvida-llevar",
+                  "feedback": "Las unidades suman 10 o más: ¿llevaste 1 a las decenas?"
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 310
+                  },
+                  "error": "escribe-la-suma-completa",
+                  "feedback": "En cada columna se escribe una sola cifra; si pasa de 9, llevas 1."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 50
+                  },
+                  "error": "lleva-de-mas",
+                  "feedback": "Sumaste de más en las decenas: la decena que llevas se suma una sola vez."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "Inti tiene 22 figuritas del Mundial y compra un sobre con 18. ¿Cuántas figuritas tiene ahora?",
+              "hints": [
+                "Empieza por las unidades. Si pasan de 9, formas una decena.",
+                "2 + 8 = 10: escribe 0 y lleva 1 a las decenas."
+              ],
+              "explanation": "Unidades: 2 + 8 = 10 → escribo **0** y llevo **1** a las decenas. Decenas: 2 + 1 + 1 = **4**. Resultado: **40**."
+            },
+            {
+              "id": "suma-con-canje-2-8518012",
+              "skill_id": "math.cantidad.g2.suma-con-canje",
+              "difficulty": 2,
+              "seed": 8518012,
+              "params": {
+                "a": 45,
+                "b": 15
+              },
+              "exercise": "45 + 15 = ?",
+              "answer": {
+                "kind": "integer",
+                "value": 60
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 50
+                  },
+                  "error": "olvida-llevar",
+                  "feedback": "Las unidades suman 10 o más: ¿llevaste 1 a las decenas?"
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 510
+                  },
+                  "error": "escribe-la-suma-completa",
+                  "feedback": "En cada columna se escribe una sola cifra; si pasa de 9, llevas 1."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 70
+                  },
+                  "error": "lleva-de-mas",
+                  "feedback": "Sumaste de más en las decenas: la decena que llevas se suma una sola vez."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "Inti tiene 45 figuritas del Mundial y compra un sobre con 15. ¿Cuántas figuritas tiene ahora?",
+              "hints": [
+                "Empieza por las unidades. Si pasan de 9, formas una decena.",
+                "5 + 5 = 10: escribe 0 y lleva 1 a las decenas."
+              ],
+              "explanation": "Unidades: 5 + 5 = 10 → escribo **0** y llevo **1** a las decenas. Decenas: 4 + 1 + 1 = **6**. Resultado: **60**."
+            },
+            {
+              "id": "suma-con-canje-2-8518013",
+              "skill_id": "math.cantidad.g2.suma-con-canje",
+              "difficulty": 2,
+              "seed": 8518013,
+              "params": {
+                "a": 34,
+                "b": 38
+              },
+              "exercise": "34 + 38 = ?",
+              "answer": {
+                "kind": "integer",
+                "value": 72
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 62
+                  },
+                  "error": "olvida-llevar",
+                  "feedback": "Las unidades suman 10 o más: ¿llevaste 1 a las decenas?"
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 612
+                  },
+                  "error": "escribe-la-suma-completa",
+                  "feedback": "En cada columna se escribe una sola cifra; si pasa de 9, llevas 1."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 82
+                  },
+                  "error": "lleva-de-mas",
+                  "feedback": "Sumaste de más en las decenas: la decena que llevas se suma una sola vez."
+                }
+              ],
+              "response": "input",
+              "figure": null,
+              "stem": "En el salón de Diego juntaron 34 botellas para reciclar el lunes y 38 el martes. ¿Cuántas botellas juntaron?",
+              "hints": [
+                "Empieza por las unidades. Si pasan de 9, formas una decena.",
+                "4 + 8 = 12: escribe 2 y lleva 1 a las decenas."
+              ],
+              "explanation": "Unidades: 4 + 8 = 12 → escribo **2** y llevo **1** a las decenas. Decenas: 3 + 3 + 1 = **7**. Resultado: **72**."
+            }
+          ],
+          "rules": {
+            "hints": false,
+            "max_attempts": 1,
+            "explanation": "after-section",
+            "feedback": false
+          }
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-08T23:04:37.414611Z",
+  "review_note": null
+}

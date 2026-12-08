@@ -1,0 +1,867 @@
+{
+  "schema_version": "1.0",
+  "id": "demo-dos-patron-repeticion",
+  "version": 1,
+  "status": "published",
+  "kind": "practice",
+  "title": "Patrones que se repiten",
+  "subject": "math",
+  "learner_alias": "demo-dos",
+  "skill_ids": [
+    "math.regularidad.g2.patron-repeticion"
+  ],
+  "units": [
+    {
+      "id": "demo-dos-patron-repeticion-v1",
+      "design_id": "demo-dos-patron-repeticion-v1",
+      "title": "Patrones que se repiten",
+      "skill_ids": [
+        "math.regularidad.g2.patron-repeticion"
+      ],
+      "sections": [
+        {
+          "kind": "explanation",
+          "body": "Buscamos el **núcleo**: el grupo que se repite una y otra vez.\nEjemplo: rojo, azul, azul, rojo, azul, azul, … → el núcleo es \"rojo, azul, azul\" → sigue **rojo**.\n",
+          "items": [],
+          "rules": {
+            "hints": false,
+            "max_attempts": 1,
+            "explanation": "always",
+            "feedback": false
+          }
+        },
+        {
+          "kind": "guided-example",
+          "body": null,
+          "items": [
+            {
+              "id": "patron-repeticion-1-7935001",
+              "skill_id": "math.regularidad.g2.patron-repeticion",
+              "difficulty": 1,
+              "seed": 7935001,
+              "params": {
+                "core": 0,
+                "c0": 2,
+                "c1": 1,
+                "c2": 3,
+                "shown": 4,
+                "ask": 5
+              },
+              "exercise": "verde, azul, verde, azul, ?",
+              "answer": {
+                "kind": "text",
+                "value": "verde",
+                "accepted": []
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "azul",
+                    "accepted": []
+                  },
+                  "error": "repite-el-ultimo",
+                  "feedback": "Ese ya está al final. Busca qué viene después."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "rojo",
+                    "accepted": []
+                  },
+                  "error": "color-que-no-esta",
+                  "feedback": "Ese color no aparece en la fila."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "amarillo",
+                    "accepted": []
+                  },
+                  "error": "color-que-no-esta",
+                  "feedback": "Ese color no aparece en la fila."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "svg",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 186 60\" width=\"186\" height=\"60\" role=\"img\"><polygon points=\"20.0,13.2 34.5,38.4 5.5,38.4\" fill=\"#43a047\" stroke=\"#263238\" stroke-width=\"2\"/><polygon points=\"65.9,18.1 65.9,41.9 42.1,41.9 42.1,18.1\" fill=\"#1e88e5\" stroke=\"#263238\" stroke-width=\"2\"/><polygon points=\"88.0,13.2 102.5,38.4 73.5,38.4\" fill=\"#43a047\" stroke=\"#263238\" stroke-width=\"2\"/><polygon points=\"133.9,18.1 133.9,41.9 110.1,41.9 110.1,18.1\" fill=\"#1e88e5\" stroke=\"#263238\" stroke-width=\"2\"/><text x=\"156.0\" y=\"35.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#263238\">?</text></svg>",
+                "alt": "Fila de fichas: verde, azul, verde, azul, ?"
+              },
+              "stem": "Observa la fila de fichas de colores. ¿De qué color es la ficha que sigue?",
+              "hints": [
+                "Busca el grupo de colores que se repite.",
+                "El grupo que se repite es: verde, azul."
+              ],
+              "explanation": "El grupo que se repite es verde, azul. Sigo el orden → **verde**."
+            }
+          ],
+          "rules": {
+            "hints": true,
+            "max_attempts": 3,
+            "explanation": "always",
+            "feedback": true
+          }
+        },
+        {
+          "kind": "practice",
+          "body": null,
+          "items": [
+            {
+              "id": "patron-repeticion-1-7935002",
+              "skill_id": "math.regularidad.g2.patron-repeticion",
+              "difficulty": 1,
+              "seed": 7935002,
+              "params": {
+                "core": 0,
+                "c0": 0,
+                "c1": 3,
+                "c2": 2,
+                "shown": 4,
+                "ask": 5
+              },
+              "exercise": "rojo, amarillo, rojo, amarillo, ?",
+              "answer": {
+                "kind": "text",
+                "value": "rojo",
+                "accepted": []
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "amarillo",
+                    "accepted": []
+                  },
+                  "error": "repite-el-ultimo",
+                  "feedback": "Ese ya está al final. Busca qué viene después."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "azul",
+                    "accepted": []
+                  },
+                  "error": "color-que-no-esta",
+                  "feedback": "Ese color no aparece en la fila."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "verde",
+                    "accepted": []
+                  },
+                  "error": "color-que-no-esta",
+                  "feedback": "Ese color no aparece en la fila."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "svg",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 186 60\" width=\"186\" height=\"60\" role=\"img\"><circle cx=\"20\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><polygon points=\"54.0,13.2 70.0,24.8 63.9,43.6 44.1,43.6 38.0,24.8\" fill=\"#fdd835\" stroke=\"#263238\" stroke-width=\"2\"/><circle cx=\"88\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><polygon points=\"122.0,13.2 138.0,24.8 131.9,43.6 112.1,43.6 106.0,24.8\" fill=\"#fdd835\" stroke=\"#263238\" stroke-width=\"2\"/><text x=\"156.0\" y=\"35.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#263238\">?</text></svg>",
+                "alt": "Fila de fichas: rojo, amarillo, rojo, amarillo, ?"
+              },
+              "stem": "Observa la fila de fichas de colores. ¿De qué color es la ficha que sigue?",
+              "hints": [
+                "Busca el grupo de colores que se repite.",
+                "El grupo que se repite es: rojo, amarillo."
+              ],
+              "explanation": "El grupo que se repite es rojo, amarillo. Sigo el orden → **rojo**."
+            },
+            {
+              "id": "patron-repeticion-1-7935003",
+              "skill_id": "math.regularidad.g2.patron-repeticion",
+              "difficulty": 1,
+              "seed": 7935003,
+              "params": {
+                "core": 1,
+                "c0": 2,
+                "c1": 0,
+                "c2": 1,
+                "shown": 6,
+                "ask": 7
+              },
+              "exercise": "verde, rojo, rojo, verde, rojo, rojo, ?",
+              "answer": {
+                "kind": "text",
+                "value": "verde",
+                "accepted": []
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "rojo",
+                    "accepted": []
+                  },
+                  "error": "repite-el-ultimo",
+                  "feedback": "Ese ya está al final. Busca qué viene después."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "azul",
+                    "accepted": []
+                  },
+                  "error": "color-que-no-esta",
+                  "feedback": "Ese color no aparece en la fila."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "amarillo",
+                    "accepted": []
+                  },
+                  "error": "color-que-no-esta",
+                  "feedback": "Ese color no aparece en la fila."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "svg",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 254 60\" width=\"254\" height=\"60\" role=\"img\"><polygon points=\"20.0,13.2 34.5,38.4 5.5,38.4\" fill=\"#43a047\" stroke=\"#263238\" stroke-width=\"2\"/><circle cx=\"54\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><circle cx=\"88\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><polygon points=\"122.0,13.2 136.5,38.4 107.5,38.4\" fill=\"#43a047\" stroke=\"#263238\" stroke-width=\"2\"/><circle cx=\"156\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><circle cx=\"190\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><text x=\"224.0\" y=\"35.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#263238\">?</text></svg>",
+                "alt": "Fila de fichas: verde, rojo, rojo, verde, rojo, rojo, ?"
+              },
+              "stem": "Observa la fila de fichas de colores. ¿De qué color es la ficha que sigue?",
+              "hints": [
+                "Busca el grupo de colores que se repite.",
+                "El grupo que se repite es: verde, rojo, rojo."
+              ],
+              "explanation": "El grupo que se repite es verde, rojo, rojo. Sigo el orden → **verde**."
+            },
+            {
+              "id": "patron-repeticion-1-7935004",
+              "skill_id": "math.regularidad.g2.patron-repeticion",
+              "difficulty": 1,
+              "seed": 7935004,
+              "params": {
+                "core": 1,
+                "c0": 1,
+                "c1": 0,
+                "c2": 2,
+                "shown": 6,
+                "ask": 7
+              },
+              "exercise": "azul, rojo, rojo, azul, rojo, rojo, ?",
+              "answer": {
+                "kind": "text",
+                "value": "azul",
+                "accepted": []
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "rojo",
+                    "accepted": []
+                  },
+                  "error": "repite-el-ultimo",
+                  "feedback": "Ese ya está al final. Busca qué viene después."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "verde",
+                    "accepted": []
+                  },
+                  "error": "color-que-no-esta",
+                  "feedback": "Ese color no aparece en la fila."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "amarillo",
+                    "accepted": []
+                  },
+                  "error": "color-que-no-esta",
+                  "feedback": "Ese color no aparece en la fila."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "svg",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 254 60\" width=\"254\" height=\"60\" role=\"img\"><polygon points=\"31.9,18.1 31.9,41.9 8.1,41.9 8.1,18.1\" fill=\"#1e88e5\" stroke=\"#263238\" stroke-width=\"2\"/><circle cx=\"54\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><circle cx=\"88\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><polygon points=\"133.9,18.1 133.9,41.9 110.1,41.9 110.1,18.1\" fill=\"#1e88e5\" stroke=\"#263238\" stroke-width=\"2\"/><circle cx=\"156\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><circle cx=\"190\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><text x=\"224.0\" y=\"35.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#263238\">?</text></svg>",
+                "alt": "Fila de fichas: azul, rojo, rojo, azul, rojo, rojo, ?"
+              },
+              "stem": "Observa la fila de fichas de colores. ¿De qué color es la ficha que sigue?",
+              "hints": [
+                "Busca el grupo de colores que se repite.",
+                "El grupo que se repite es: azul, rojo, rojo."
+              ],
+              "explanation": "El grupo que se repite es azul, rojo, rojo. Sigo el orden → **azul**."
+            },
+            {
+              "id": "patron-repeticion-2-7935005",
+              "skill_id": "math.regularidad.g2.patron-repeticion",
+              "difficulty": 2,
+              "seed": 7935005,
+              "params": {
+                "core": 3,
+                "c0": 3,
+                "c1": 1,
+                "c2": 0,
+                "shown": 8,
+                "ask": 9
+              },
+              "exercise": "amarillo, azul, rojo, amarillo, azul, rojo, amarillo, azul, ?",
+              "answer": {
+                "kind": "text",
+                "value": "rojo",
+                "accepted": []
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "azul",
+                    "accepted": []
+                  },
+                  "error": "repite-el-ultimo",
+                  "feedback": "Ese ya está al final. Busca qué viene después."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "amarillo",
+                    "accepted": []
+                  },
+                  "error": "salta-uno",
+                  "feedback": "Te saltaste una ficha: avanza de una en una."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "verde",
+                    "accepted": []
+                  },
+                  "error": "color-que-no-esta",
+                  "feedback": "Ese color no aparece en la fila."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "svg",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 322 60\" width=\"322\" height=\"60\" role=\"img\"><polygon points=\"20.0,13.2 36.0,24.8 29.9,43.6 10.1,43.6 4.0,24.8\" fill=\"#fdd835\" stroke=\"#263238\" stroke-width=\"2\"/><polygon points=\"65.9,18.1 65.9,41.9 42.1,41.9 42.1,18.1\" fill=\"#1e88e5\" stroke=\"#263238\" stroke-width=\"2\"/><circle cx=\"88\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><polygon points=\"122.0,13.2 138.0,24.8 131.9,43.6 112.1,43.6 106.0,24.8\" fill=\"#fdd835\" stroke=\"#263238\" stroke-width=\"2\"/><polygon points=\"167.9,18.1 167.9,41.9 144.1,41.9 144.1,18.1\" fill=\"#1e88e5\" stroke=\"#263238\" stroke-width=\"2\"/><circle cx=\"190\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><polygon points=\"224.0,13.2 240.0,24.8 233.9,43.6 214.1,43.6 208.0,24.8\" fill=\"#fdd835\" stroke=\"#263238\" stroke-width=\"2\"/><polygon points=\"269.9,18.1 269.9,41.9 246.1,41.9 246.1,18.1\" fill=\"#1e88e5\" stroke=\"#263238\" stroke-width=\"2\"/><text x=\"292.0\" y=\"35.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#263238\">?</text></svg>",
+                "alt": "Fila de fichas: amarillo, azul, rojo, amarillo, azul, rojo, amarillo, azul, ?"
+              },
+              "stem": "Observa la fila de fichas de colores. ¿De qué color es la ficha que sigue?",
+              "hints": [
+                "Busca el grupo de colores que se repite.",
+                "El grupo que se repite es: amarillo, azul, rojo."
+              ],
+              "explanation": "El grupo que se repite es amarillo, azul, rojo. Sigo el orden → **rojo**."
+            },
+            {
+              "id": "patron-repeticion-2-7935006",
+              "skill_id": "math.regularidad.g2.patron-repeticion",
+              "difficulty": 2,
+              "seed": 7935006,
+              "params": {
+                "core": 3,
+                "c0": 0,
+                "c1": 3,
+                "c2": 2,
+                "shown": 8,
+                "ask": 9
+              },
+              "exercise": "rojo, amarillo, verde, rojo, amarillo, verde, rojo, amarillo, ?",
+              "answer": {
+                "kind": "text",
+                "value": "verde",
+                "accepted": []
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "amarillo",
+                    "accepted": []
+                  },
+                  "error": "repite-el-ultimo",
+                  "feedback": "Ese ya está al final. Busca qué viene después."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "rojo",
+                    "accepted": []
+                  },
+                  "error": "salta-uno",
+                  "feedback": "Te saltaste una ficha: avanza de una en una."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "azul",
+                    "accepted": []
+                  },
+                  "error": "color-que-no-esta",
+                  "feedback": "Ese color no aparece en la fila."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "svg",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 322 60\" width=\"322\" height=\"60\" role=\"img\"><circle cx=\"20\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><polygon points=\"54.0,13.2 70.0,24.8 63.9,43.6 44.1,43.6 38.0,24.8\" fill=\"#fdd835\" stroke=\"#263238\" stroke-width=\"2\"/><polygon points=\"88.0,13.2 102.5,38.4 73.5,38.4\" fill=\"#43a047\" stroke=\"#263238\" stroke-width=\"2\"/><circle cx=\"122\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><polygon points=\"156.0,13.2 172.0,24.8 165.9,43.6 146.1,43.6 140.0,24.8\" fill=\"#fdd835\" stroke=\"#263238\" stroke-width=\"2\"/><polygon points=\"190.0,13.2 204.5,38.4 175.5,38.4\" fill=\"#43a047\" stroke=\"#263238\" stroke-width=\"2\"/><circle cx=\"224\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><polygon points=\"258.0,13.2 274.0,24.8 267.9,43.6 248.1,43.6 242.0,24.8\" fill=\"#fdd835\" stroke=\"#263238\" stroke-width=\"2\"/><text x=\"292.0\" y=\"35.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#263238\">?</text></svg>",
+                "alt": "Fila de fichas: rojo, amarillo, verde, rojo, amarillo, verde, rojo, amarillo, ?"
+              },
+              "stem": "Observa la fila de fichas de colores. ¿De qué color es la ficha que sigue?",
+              "hints": [
+                "Busca el grupo de colores que se repite.",
+                "El grupo que se repite es: rojo, amarillo, verde."
+              ],
+              "explanation": "El grupo que se repite es rojo, amarillo, verde. Sigo el orden → **verde**."
+            },
+            {
+              "id": "patron-repeticion-2-7935007",
+              "skill_id": "math.regularidad.g2.patron-repeticion",
+              "difficulty": 2,
+              "seed": 7935007,
+              "params": {
+                "core": 3,
+                "c0": 1,
+                "c1": 0,
+                "c2": 3,
+                "shown": 7,
+                "ask": 8
+              },
+              "exercise": "azul, rojo, amarillo, azul, rojo, amarillo, azul, ?",
+              "answer": {
+                "kind": "text",
+                "value": "rojo",
+                "accepted": []
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "azul",
+                    "accepted": []
+                  },
+                  "error": "repite-el-ultimo",
+                  "feedback": "Ese ya está al final. Busca qué viene después."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "amarillo",
+                    "accepted": []
+                  },
+                  "error": "salta-uno",
+                  "feedback": "Te saltaste una ficha: avanza de una en una."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "verde",
+                    "accepted": []
+                  },
+                  "error": "color-que-no-esta",
+                  "feedback": "Ese color no aparece en la fila."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "svg",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 288 60\" width=\"288\" height=\"60\" role=\"img\"><polygon points=\"31.9,18.1 31.9,41.9 8.1,41.9 8.1,18.1\" fill=\"#1e88e5\" stroke=\"#263238\" stroke-width=\"2\"/><circle cx=\"54\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><polygon points=\"88.0,13.2 104.0,24.8 97.9,43.6 78.1,43.6 72.0,24.8\" fill=\"#fdd835\" stroke=\"#263238\" stroke-width=\"2\"/><polygon points=\"133.9,18.1 133.9,41.9 110.1,41.9 110.1,18.1\" fill=\"#1e88e5\" stroke=\"#263238\" stroke-width=\"2\"/><circle cx=\"156\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><polygon points=\"190.0,13.2 206.0,24.8 199.9,43.6 180.1,43.6 174.0,24.8\" fill=\"#fdd835\" stroke=\"#263238\" stroke-width=\"2\"/><polygon points=\"235.9,18.1 235.9,41.9 212.1,41.9 212.1,18.1\" fill=\"#1e88e5\" stroke=\"#263238\" stroke-width=\"2\"/><text x=\"258.0\" y=\"35.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#263238\">?</text></svg>",
+                "alt": "Fila de fichas: azul, rojo, amarillo, azul, rojo, amarillo, azul, ?"
+              },
+              "stem": "Observa la fila de fichas de colores. ¿De qué color es la ficha que sigue?",
+              "hints": [
+                "Busca el grupo de colores que se repite.",
+                "El grupo que se repite es: azul, rojo, amarillo."
+              ],
+              "explanation": "El grupo que se repite es azul, rojo, amarillo. Sigo el orden → **rojo**."
+            },
+            {
+              "id": "patron-repeticion-3-7935008",
+              "skill_id": "math.regularidad.g2.patron-repeticion",
+              "difficulty": 3,
+              "seed": 7935008,
+              "params": {
+                "core": 3,
+                "c0": 0,
+                "c1": 2,
+                "c2": 3,
+                "shown": 6,
+                "ask": 14
+              },
+              "exercise": "rojo, verde, amarillo, rojo, verde, amarillo, … ficha 14 = ?",
+              "answer": {
+                "kind": "text",
+                "value": "verde",
+                "accepted": []
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "amarillo",
+                    "accepted": []
+                  },
+                  "error": "repite-el-ultimo",
+                  "feedback": "Ese ya está al final. Busca qué viene después."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "rojo",
+                    "accepted": []
+                  },
+                  "error": "no-sigue-el-grupo",
+                  "feedback": "Encuentra el grupo de colores que se repite y síguelo en orden."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "azul",
+                    "accepted": []
+                  },
+                  "error": "color-que-no-esta",
+                  "feedback": "Ese color no aparece en la fila."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "svg",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 254 60\" width=\"254\" height=\"60\" role=\"img\"><circle cx=\"20\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><polygon points=\"54.0,13.2 68.5,38.4 39.5,38.4\" fill=\"#43a047\" stroke=\"#263238\" stroke-width=\"2\"/><polygon points=\"88.0,13.2 104.0,24.8 97.9,43.6 78.1,43.6 72.0,24.8\" fill=\"#fdd835\" stroke=\"#263238\" stroke-width=\"2\"/><circle cx=\"122\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><polygon points=\"156.0,13.2 170.5,38.4 141.5,38.4\" fill=\"#43a047\" stroke=\"#263238\" stroke-width=\"2\"/><polygon points=\"190.0,13.2 206.0,24.8 199.9,43.6 180.1,43.6 174.0,24.8\" fill=\"#fdd835\" stroke=\"#263238\" stroke-width=\"2\"/><text x=\"224.0\" y=\"35.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#263238\">…</text></svg>",
+                "alt": "Fila de fichas: rojo, verde, amarillo, rojo, verde, amarillo, …"
+              },
+              "stem": "La fila de fichas sigue siempre igual. ¿De qué color será la ficha número 14?",
+              "hints": [
+                "Busca el grupo de colores que se repite.",
+                "El grupo que se repite es: rojo, verde, amarillo."
+              ],
+              "explanation": "El grupo que se repite es rojo, verde, amarillo. Sigo contando: 7 rojo, 8 verde, 9 amarillo, 10 rojo, 11 verde, 12 amarillo, 13 rojo, 14 verde → **verde**."
+            },
+            {
+              "id": "patron-repeticion-3-7935009",
+              "skill_id": "math.regularidad.g2.patron-repeticion",
+              "difficulty": 3,
+              "seed": 7935009,
+              "params": {
+                "core": 2,
+                "c0": 0,
+                "c1": 3,
+                "c2": 1,
+                "shown": 8,
+                "ask": 13
+              },
+              "exercise": "rojo, rojo, amarillo, rojo, rojo, amarillo, rojo, rojo, … ficha 13 = ?",
+              "answer": {
+                "kind": "text",
+                "value": "rojo",
+                "accepted": []
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "amarillo",
+                    "accepted": []
+                  },
+                  "error": "no-sigue-el-grupo",
+                  "feedback": "Encuentra el grupo de colores que se repite y síguelo en orden."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "azul",
+                    "accepted": []
+                  },
+                  "error": "color-que-no-esta",
+                  "feedback": "Ese color no aparece en la fila."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "verde",
+                    "accepted": []
+                  },
+                  "error": "color-que-no-esta",
+                  "feedback": "Ese color no aparece en la fila."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "svg",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 322 60\" width=\"322\" height=\"60\" role=\"img\"><circle cx=\"20\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><circle cx=\"54\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><polygon points=\"88.0,13.2 104.0,24.8 97.9,43.6 78.1,43.6 72.0,24.8\" fill=\"#fdd835\" stroke=\"#263238\" stroke-width=\"2\"/><circle cx=\"122\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><circle cx=\"156\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><polygon points=\"190.0,13.2 206.0,24.8 199.9,43.6 180.1,43.6 174.0,24.8\" fill=\"#fdd835\" stroke=\"#263238\" stroke-width=\"2\"/><circle cx=\"224\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><circle cx=\"258\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><text x=\"292.0\" y=\"35.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#263238\">…</text></svg>",
+                "alt": "Fila de fichas: rojo, rojo, amarillo, rojo, rojo, amarillo, rojo, rojo, …"
+              },
+              "stem": "La fila de fichas sigue siempre igual. ¿De qué color será la ficha número 13?",
+              "hints": [
+                "Busca el grupo de colores que se repite.",
+                "El grupo que se repite es: rojo, rojo, amarillo."
+              ],
+              "explanation": "El grupo que se repite es rojo, rojo, amarillo. Sigo contando: 9 amarillo, 10 rojo, 11 rojo, 12 amarillo, 13 rojo → **rojo**."
+            }
+          ],
+          "rules": {
+            "hints": true,
+            "max_attempts": 2,
+            "explanation": "after-attempts",
+            "feedback": true
+          }
+        },
+        {
+          "kind": "quiz",
+          "body": null,
+          "items": [
+            {
+              "id": "patron-repeticion-2-7935010",
+              "skill_id": "math.regularidad.g2.patron-repeticion",
+              "difficulty": 2,
+              "seed": 7935010,
+              "params": {
+                "core": 4,
+                "c0": 0,
+                "c1": 1,
+                "c2": 3,
+                "shown": 10,
+                "ask": 11
+              },
+              "exercise": "rojo, rojo, azul, azul, rojo, rojo, azul, azul, rojo, rojo, ?",
+              "answer": {
+                "kind": "text",
+                "value": "azul",
+                "accepted": []
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "rojo",
+                    "accepted": []
+                  },
+                  "error": "repite-el-ultimo",
+                  "feedback": "Ese ya está al final. Busca qué viene después."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "verde",
+                    "accepted": []
+                  },
+                  "error": "color-que-no-esta",
+                  "feedback": "Ese color no aparece en la fila."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "amarillo",
+                    "accepted": []
+                  },
+                  "error": "color-que-no-esta",
+                  "feedback": "Ese color no aparece en la fila."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "svg",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 60\" width=\"390\" height=\"60\" role=\"img\"><circle cx=\"20\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><circle cx=\"54\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><polygon points=\"99.9,18.1 99.9,41.9 76.1,41.9 76.1,18.1\" fill=\"#1e88e5\" stroke=\"#263238\" stroke-width=\"2\"/><polygon points=\"133.9,18.1 133.9,41.9 110.1,41.9 110.1,18.1\" fill=\"#1e88e5\" stroke=\"#263238\" stroke-width=\"2\"/><circle cx=\"156\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><circle cx=\"190\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><polygon points=\"235.9,18.1 235.9,41.9 212.1,41.9 212.1,18.1\" fill=\"#1e88e5\" stroke=\"#263238\" stroke-width=\"2\"/><polygon points=\"269.9,18.1 269.9,41.9 246.1,41.9 246.1,18.1\" fill=\"#1e88e5\" stroke=\"#263238\" stroke-width=\"2\"/><circle cx=\"292\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><circle cx=\"326\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><text x=\"360.0\" y=\"35.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#263238\">?</text></svg>",
+                "alt": "Fila de fichas: rojo, rojo, azul, azul, rojo, rojo, azul, azul, rojo, rojo, ?"
+              },
+              "stem": "Observa la fila de fichas de colores. ¿De qué color es la ficha que sigue?",
+              "hints": [
+                "Busca el grupo de colores que se repite.",
+                "El grupo que se repite es: rojo, rojo, azul, azul."
+              ],
+              "explanation": "El grupo que se repite es rojo, rojo, azul, azul. Sigo el orden → **azul**."
+            },
+            {
+              "id": "patron-repeticion-2-7935011",
+              "skill_id": "math.regularidad.g2.patron-repeticion",
+              "difficulty": 2,
+              "seed": 7935011,
+              "params": {
+                "core": 1,
+                "c0": 3,
+                "c1": 0,
+                "c2": 2,
+                "shown": 7,
+                "ask": 8
+              },
+              "exercise": "amarillo, rojo, rojo, amarillo, rojo, rojo, amarillo, ?",
+              "answer": {
+                "kind": "text",
+                "value": "rojo",
+                "accepted": []
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "amarillo",
+                    "accepted": []
+                  },
+                  "error": "repite-el-ultimo",
+                  "feedback": "Ese ya está al final. Busca qué viene después."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "azul",
+                    "accepted": []
+                  },
+                  "error": "color-que-no-esta",
+                  "feedback": "Ese color no aparece en la fila."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "verde",
+                    "accepted": []
+                  },
+                  "error": "color-que-no-esta",
+                  "feedback": "Ese color no aparece en la fila."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "svg",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 288 60\" width=\"288\" height=\"60\" role=\"img\"><polygon points=\"20.0,13.2 36.0,24.8 29.9,43.6 10.1,43.6 4.0,24.8\" fill=\"#fdd835\" stroke=\"#263238\" stroke-width=\"2\"/><circle cx=\"54\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><circle cx=\"88\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><polygon points=\"122.0,13.2 138.0,24.8 131.9,43.6 112.1,43.6 106.0,24.8\" fill=\"#fdd835\" stroke=\"#263238\" stroke-width=\"2\"/><circle cx=\"156\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><circle cx=\"190\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><polygon points=\"224.0,13.2 240.0,24.8 233.9,43.6 214.1,43.6 208.0,24.8\" fill=\"#fdd835\" stroke=\"#263238\" stroke-width=\"2\"/><text x=\"258.0\" y=\"35.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#263238\">?</text></svg>",
+                "alt": "Fila de fichas: amarillo, rojo, rojo, amarillo, rojo, rojo, amarillo, ?"
+              },
+              "stem": "Observa la fila de fichas de colores. ¿De qué color es la ficha que sigue?",
+              "hints": [
+                "Busca el grupo de colores que se repite.",
+                "El grupo que se repite es: amarillo, rojo, rojo."
+              ],
+              "explanation": "El grupo que se repite es amarillo, rojo, rojo. Sigo el orden → **rojo**."
+            },
+            {
+              "id": "patron-repeticion-2-7935012",
+              "skill_id": "math.regularidad.g2.patron-repeticion",
+              "difficulty": 2,
+              "seed": 7935012,
+              "params": {
+                "core": 3,
+                "c0": 1,
+                "c1": 0,
+                "c2": 3,
+                "shown": 6,
+                "ask": 7
+              },
+              "exercise": "azul, rojo, amarillo, azul, rojo, amarillo, ?",
+              "answer": {
+                "kind": "text",
+                "value": "azul",
+                "accepted": []
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "amarillo",
+                    "accepted": []
+                  },
+                  "error": "repite-el-ultimo",
+                  "feedback": "Ese ya está al final. Busca qué viene después."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "rojo",
+                    "accepted": []
+                  },
+                  "error": "salta-uno",
+                  "feedback": "Te saltaste una ficha: avanza de una en una."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "verde",
+                    "accepted": []
+                  },
+                  "error": "color-que-no-esta",
+                  "feedback": "Ese color no aparece en la fila."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "svg",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 254 60\" width=\"254\" height=\"60\" role=\"img\"><polygon points=\"31.9,18.1 31.9,41.9 8.1,41.9 8.1,18.1\" fill=\"#1e88e5\" stroke=\"#263238\" stroke-width=\"2\"/><circle cx=\"54\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><polygon points=\"88.0,13.2 104.0,24.8 97.9,43.6 78.1,43.6 72.0,24.8\" fill=\"#fdd835\" stroke=\"#263238\" stroke-width=\"2\"/><polygon points=\"133.9,18.1 133.9,41.9 110.1,41.9 110.1,18.1\" fill=\"#1e88e5\" stroke=\"#263238\" stroke-width=\"2\"/><circle cx=\"156\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><polygon points=\"190.0,13.2 206.0,24.8 199.9,43.6 180.1,43.6 174.0,24.8\" fill=\"#fdd835\" stroke=\"#263238\" stroke-width=\"2\"/><text x=\"224.0\" y=\"35.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#263238\">?</text></svg>",
+                "alt": "Fila de fichas: azul, rojo, amarillo, azul, rojo, amarillo, ?"
+              },
+              "stem": "Observa la fila de fichas de colores. ¿De qué color es la ficha que sigue?",
+              "hints": [
+                "Busca el grupo de colores que se repite.",
+                "El grupo que se repite es: azul, rojo, amarillo."
+              ],
+              "explanation": "El grupo que se repite es azul, rojo, amarillo. Sigo el orden → **azul**."
+            },
+            {
+              "id": "patron-repeticion-2-7935013",
+              "skill_id": "math.regularidad.g2.patron-repeticion",
+              "difficulty": 2,
+              "seed": 7935013,
+              "params": {
+                "core": 3,
+                "c0": 1,
+                "c1": 0,
+                "c2": 2,
+                "shown": 7,
+                "ask": 8
+              },
+              "exercise": "azul, rojo, verde, azul, rojo, verde, azul, ?",
+              "answer": {
+                "kind": "text",
+                "value": "rojo",
+                "accepted": []
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "azul",
+                    "accepted": []
+                  },
+                  "error": "repite-el-ultimo",
+                  "feedback": "Ese ya está al final. Busca qué viene después."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "verde",
+                    "accepted": []
+                  },
+                  "error": "salta-uno",
+                  "feedback": "Te saltaste una ficha: avanza de una en una."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "amarillo",
+                    "accepted": []
+                  },
+                  "error": "color-que-no-esta",
+                  "feedback": "Ese color no aparece en la fila."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "svg",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 288 60\" width=\"288\" height=\"60\" role=\"img\"><polygon points=\"31.9,18.1 31.9,41.9 8.1,41.9 8.1,18.1\" fill=\"#1e88e5\" stroke=\"#263238\" stroke-width=\"2\"/><circle cx=\"54\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><polygon points=\"88.0,13.2 102.5,38.4 73.5,38.4\" fill=\"#43a047\" stroke=\"#263238\" stroke-width=\"2\"/><polygon points=\"133.9,18.1 133.9,41.9 110.1,41.9 110.1,18.1\" fill=\"#1e88e5\" stroke=\"#263238\" stroke-width=\"2\"/><circle cx=\"156\" cy=\"30\" r=\"14\" fill=\"#e53935\" stroke=\"#263238\"/><polygon points=\"190.0,13.2 204.5,38.4 175.5,38.4\" fill=\"#43a047\" stroke=\"#263238\" stroke-width=\"2\"/><polygon points=\"235.9,18.1 235.9,41.9 212.1,41.9 212.1,18.1\" fill=\"#1e88e5\" stroke=\"#263238\" stroke-width=\"2\"/><text x=\"258.0\" y=\"35.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#263238\">?</text></svg>",
+                "alt": "Fila de fichas: azul, rojo, verde, azul, rojo, verde, azul, ?"
+              },
+              "stem": "Observa la fila de fichas de colores. ¿De qué color es la ficha que sigue?",
+              "hints": [
+                "Busca el grupo de colores que se repite.",
+                "El grupo que se repite es: azul, rojo, verde."
+              ],
+              "explanation": "El grupo que se repite es azul, rojo, verde. Sigo el orden → **rojo**."
+            }
+          ],
+          "rules": {
+            "hints": false,
+            "max_attempts": 1,
+            "explanation": "after-section",
+            "feedback": false
+          }
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-08T23:04:38.029705Z",
+  "review_note": null
+}

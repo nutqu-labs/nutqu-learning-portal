@@ -1,0 +1,108 @@
+{
+  "packages": [
+    {
+      "id": "demo-cinco-plano-cartesiano",
+      "version": 1,
+      "title": "Plano cartesiano",
+      "kind": "practice",
+      "subject": "math",
+      "learner_alias": "demo-cinco",
+      "skill_ids": [
+        "math.forma.g5.plano-cartesiano"
+      ],
+      "created_at": "2026-12-08T23:04:39.579477Z",
+      "path": "packages/demo-cinco-plano-cartesiano/v1.json"
+    },
+    {
+      "id": "demo-cinco-area",
+      "version": 1,
+      "title": "Área",
+      "kind": "practice",
+      "subject": "math",
+      "learner_alias": "demo-cinco",
+      "skill_ids": [
+        "math.forma.g5.area"
+      ],
+      "created_at": "2026-12-08T23:04:39.270518Z",
+      "path": "packages/demo-cinco-area/v1.json"
+    },
+    {
+      "id": "demo-cinco-decimales-suma-resta",
+      "version": 1,
+      "title": "Suma y resta de decimales",
+      "kind": "practice",
+      "subject": "math",
+      "learner_alias": "demo-cinco",
+      "skill_ids": [
+        "math.cantidad.g5.decimales-suma-resta"
+      ],
+      "created_at": "2026-12-08T23:04:38.970637Z",
+      "path": "packages/demo-cinco-decimales-suma-resta/v1.json"
+    },
+    {
+      "id": "demo-cinco-fracciones-suma-distinto-denominador",
+      "version": 1,
+      "title": "Suma de fracciones con distinto denominador",
+      "kind": "practice",
+      "subject": "math",
+      "learner_alias": "demo-cinco",
+      "skill_ids": [
+        "math.cantidad.g5.fracciones-suma-distinto-denominador"
+      ],
+      "created_at": "2026-12-08T23:04:38.652526Z",
+      "path": "packages/demo-cinco-fracciones-suma-distinto-denominador/v1.json"
+    },
+    {
+      "id": "demo-dos-ordinales",
+      "version": 1,
+      "title": "Números ordinales",
+      "kind": "practice",
+      "subject": "math",
+      "learner_alias": "demo-dos",
+      "skill_ids": [
+        "math.cantidad.g2.ordinales"
+      ],
+      "created_at": "2026-12-08T23:04:38.341335Z",
+      "path": "packages/demo-dos-ordinales/v1.json"
+    },
+    {
+      "id": "demo-dos-patron-repeticion",
+      "version": 1,
+      "title": "Patrones que se repiten",
+      "kind": "practice",
+      "subject": "math",
+      "learner_alias": "demo-dos",
+      "skill_ids": [
+        "math.regularidad.g2.patron-repeticion"
+      ],
+      "created_at": "2026-12-08T23:04:38.029705Z",
+      "path": "packages/demo-dos-patron-repeticion/v1.json"
+    },
+    {
+      "id": "demo-dos-pictogramas",
+      "version": 1,
+      "title": "Pictogramas",
+      "kind": "practice",
+      "subject": "math",
+      "learner_alias": "demo-dos",
+      "skill_ids": [
+        "math.datos.g2.pictogramas"
+      ],
+      "created_at": "2026-12-08T23:04:37.726215Z",
+      "path": "packages/demo-dos-pictogramas/v1.json"
+    },
+    {
+      "id": "demo-dos-suma-con-canje",
+      "version": 1,
+      "title": "Suma con canje (llevando)",
+      "kind": "practice",
+      "subject": "math",
+      "learner_alias": "demo-dos",
+      "skill_ids": [
+        "math.cantidad.g2.suma-con-canje"
+      ],
+      "created_at": "2026-12-08T23:04:37.414611Z",
+      "path": "packages/demo-dos-suma-con-canje/v1.json"
+    }
+  ]
+}

@@ -1,0 +1,1139 @@
+{
+  "schema_version": "1.0",
+  "id": "demo-dos-pictogramas",
+  "version": 1,
+  "status": "published",
+  "kind": "practice",
+  "title": "Pictogramas",
+  "subject": "math",
+  "learner_alias": "demo-dos",
+  "skill_ids": [
+    "math.datos.g2.pictogramas"
+  ],
+  "units": [
+    {
+      "id": "demo-dos-pictogramas-v1",
+      "design_id": "demo-dos-pictogramas-v1",
+      "title": "Pictogramas",
+      "skill_ids": [
+        "math.datos.g2.pictogramas"
+      ],
+      "sections": [
+        {
+          "kind": "explanation",
+          "body": "En un **pictograma** cada dibujo representa una cantidad.\nContamos los dibujos de cada fila.\n**Reto:** si la nota dice que cada ⭐ vale 2, contamos de 2 en 2 (es el doble).\nEjemplo: 4 ⭐ y cada ⭐ vale 2 → 2, 4, 6, **8**.\n",
+          "items": [],
+          "rules": {
+            "hints": false,
+            "max_attempts": 1,
+            "explanation": "always",
+            "feedback": false
+          }
+        },
+        {
+          "kind": "guided-example",
+          "body": null,
+          "items": [
+            {
+              "id": "pictogramas-1-7335001",
+              "skill_id": "math.datos.g2.pictogramas",
+              "difficulty": 1,
+              "seed": 7335001,
+              "params": {
+                "s0": 1,
+                "s1": 3,
+                "s2": 5,
+                "s3": 2,
+                "set": 0,
+                "q": 0,
+                "i": 3,
+                "j": 0,
+                "scale": 1
+              },
+              "exercise": "Niños que eligieron uva = ?",
+              "answer": {
+                "kind": "integer",
+                "value": 2
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 1
+                  },
+                  "error": "lee-otra-fila",
+                  "feedback": "Revisa la fila: esa cantidad es de otra opción."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 3
+                  },
+                  "error": "lee-otra-fila",
+                  "feedback": "Revisa la fila: esa cantidad es de otra opción."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 5
+                  },
+                  "error": "lee-otra-fila",
+                  "feedback": "Revisa la fila: esa cantidad es de otra opción."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "table",
+                "caption": "Cada ⭐ es 1 niño",
+                "headers": [
+                  "Fruta",
+                  "Niños"
+                ],
+                "rows": [
+                  [
+                    "mango",
+                    "⭐"
+                  ],
+                  [
+                    "plátano",
+                    "⭐⭐⭐"
+                  ],
+                  [
+                    "fresa",
+                    "⭐⭐⭐⭐⭐"
+                  ],
+                  [
+                    "uva",
+                    "⭐⭐"
+                  ]
+                ]
+              },
+              "stem": "La tabla muestra la fruta favorita de los niños del salón. ¿Cuántos niños eligieron uva?",
+              "hints": [
+                "Busca la fila y cuenta sus estrellas.",
+                "Lee la nota de la tabla: ¿cuánto vale cada estrella?"
+              ],
+              "explanation": "uva: 2 estrellas = 2 → **2**."
+            }
+          ],
+          "rules": {
+            "hints": true,
+            "max_attempts": 3,
+            "explanation": "always",
+            "feedback": true
+          }
+        },
+        {
+          "kind": "practice",
+          "body": null,
+          "items": [
+            {
+              "id": "pictogramas-1-7335002",
+              "skill_id": "math.datos.g2.pictogramas",
+              "difficulty": 1,
+              "seed": 7335002,
+              "params": {
+                "s0": 2,
+                "s1": 6,
+                "s2": 3,
+                "s3": 4,
+                "set": 1,
+                "q": 0,
+                "i": 3,
+                "j": 0,
+                "scale": 1
+              },
+              "exercise": "Niños que eligieron conejo = ?",
+              "answer": {
+                "kind": "integer",
+                "value": 4
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 2
+                  },
+                  "error": "lee-otra-fila",
+                  "feedback": "Revisa la fila: esa cantidad es de otra opción."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 6
+                  },
+                  "error": "lee-otra-fila",
+                  "feedback": "Revisa la fila: esa cantidad es de otra opción."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 3
+                  },
+                  "error": "lee-otra-fila",
+                  "feedback": "Revisa la fila: esa cantidad es de otra opción."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "table",
+                "caption": "Cada ⭐ es 1 niño",
+                "headers": [
+                  "Mascota",
+                  "Niños"
+                ],
+                "rows": [
+                  [
+                    "perro",
+                    "⭐⭐"
+                  ],
+                  [
+                    "gato",
+                    "⭐⭐⭐⭐⭐⭐"
+                  ],
+                  [
+                    "loro",
+                    "⭐⭐⭐"
+                  ],
+                  [
+                    "conejo",
+                    "⭐⭐⭐⭐"
+                  ]
+                ]
+              },
+              "stem": "La tabla muestra la mascota favorita de los niños del salón. ¿Cuántos niños eligieron conejo?",
+              "hints": [
+                "Busca la fila y cuenta sus estrellas.",
+                "Lee la nota de la tabla: ¿cuánto vale cada estrella?"
+              ],
+              "explanation": "conejo: 4 estrellas = 4 → **4**."
+            },
+            {
+              "id": "pictogramas-1-7335003",
+              "skill_id": "math.datos.g2.pictogramas",
+              "difficulty": 1,
+              "seed": 7335003,
+              "params": {
+                "s0": 6,
+                "s1": 5,
+                "s2": 3,
+                "s3": 1,
+                "set": 1,
+                "q": 0,
+                "i": 2,
+                "j": 1,
+                "scale": 1
+              },
+              "exercise": "Niños que eligieron loro = ?",
+              "answer": {
+                "kind": "integer",
+                "value": 3
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 6
+                  },
+                  "error": "lee-otra-fila",
+                  "feedback": "Revisa la fila: esa cantidad es de otra opción."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 5
+                  },
+                  "error": "lee-otra-fila",
+                  "feedback": "Revisa la fila: esa cantidad es de otra opción."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 1
+                  },
+                  "error": "lee-otra-fila",
+                  "feedback": "Revisa la fila: esa cantidad es de otra opción."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "table",
+                "caption": "Cada ⭐ es 1 niño",
+                "headers": [
+                  "Mascota",
+                  "Niños"
+                ],
+                "rows": [
+                  [
+                    "perro",
+                    "⭐⭐⭐⭐⭐⭐"
+                  ],
+                  [
+                    "gato",
+                    "⭐⭐⭐⭐⭐"
+                  ],
+                  [
+                    "loro",
+                    "⭐⭐⭐"
+                  ],
+                  [
+                    "conejo",
+                    "⭐"
+                  ]
+                ]
+              },
+              "stem": "La tabla muestra la mascota favorita de los niños del salón. ¿Cuántos niños eligieron loro?",
+              "hints": [
+                "Busca la fila y cuenta sus estrellas.",
+                "Lee la nota de la tabla: ¿cuánto vale cada estrella?"
+              ],
+              "explanation": "loro: 3 estrellas = 3 → **3**."
+            },
+            {
+              "id": "pictogramas-1-7335004",
+              "skill_id": "math.datos.g2.pictogramas",
+              "difficulty": 1,
+              "seed": 7335004,
+              "params": {
+                "s0": 6,
+                "s1": 2,
+                "s2": 3,
+                "s3": 4,
+                "set": 0,
+                "q": 0,
+                "i": 2,
+                "j": 3,
+                "scale": 1
+              },
+              "exercise": "Niños que eligieron fresa = ?",
+              "answer": {
+                "kind": "integer",
+                "value": 3
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 6
+                  },
+                  "error": "lee-otra-fila",
+                  "feedback": "Revisa la fila: esa cantidad es de otra opción."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 2
+                  },
+                  "error": "lee-otra-fila",
+                  "feedback": "Revisa la fila: esa cantidad es de otra opción."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 4
+                  },
+                  "error": "lee-otra-fila",
+                  "feedback": "Revisa la fila: esa cantidad es de otra opción."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "table",
+                "caption": "Cada ⭐ es 1 niño",
+                "headers": [
+                  "Fruta",
+                  "Niños"
+                ],
+                "rows": [
+                  [
+                    "mango",
+                    "⭐⭐⭐⭐⭐⭐"
+                  ],
+                  [
+                    "plátano",
+                    "⭐⭐"
+                  ],
+                  [
+                    "fresa",
+                    "⭐⭐⭐"
+                  ],
+                  [
+                    "uva",
+                    "⭐⭐⭐⭐"
+                  ]
+                ]
+              },
+              "stem": "La tabla muestra la fruta favorita de los niños del salón. ¿Cuántos niños eligieron fresa?",
+              "hints": [
+                "Busca la fila y cuenta sus estrellas.",
+                "Lee la nota de la tabla: ¿cuánto vale cada estrella?"
+              ],
+              "explanation": "fresa: 3 estrellas = 3 → **3**."
+            },
+            {
+              "id": "pictogramas-2-7335005",
+              "skill_id": "math.datos.g2.pictogramas",
+              "difficulty": 2,
+              "seed": 7335005,
+              "params": {
+                "s0": 5,
+                "s1": 9,
+                "s2": 8,
+                "s3": 4,
+                "set": 1,
+                "q": 2,
+                "i": 1,
+                "j": 2,
+                "scale": 1
+              },
+              "exercise": "Niños que eligieron gato − niños que eligieron loro = ?",
+              "answer": {
+                "kind": "integer",
+                "value": 1
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 17
+                  },
+                  "error": "suma-en-vez-de-comparar",
+                  "feedback": "Buscas la diferencia entre los dos: ¿cuánto le falta al menor para llegar al mayor?"
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 9
+                  },
+                  "error": "elige-un-dato",
+                  "feedback": "Ese número ya está en el problema. La pregunta pide otra cosa."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 2
+                  },
+                  "error": "conteo-de-mas",
+                  "feedback": "Casi. Te pasaste por uno: vuelve a contar con calma."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "table",
+                "caption": "Cada ⭐ es 1 niño",
+                "headers": [
+                  "Mascota",
+                  "Niños"
+                ],
+                "rows": [
+                  [
+                    "perro",
+                    "⭐⭐⭐⭐⭐"
+                  ],
+                  [
+                    "gato",
+                    "⭐⭐⭐⭐⭐⭐⭐⭐⭐"
+                  ],
+                  [
+                    "loro",
+                    "⭐⭐⭐⭐⭐⭐⭐⭐"
+                  ],
+                  [
+                    "conejo",
+                    "⭐⭐⭐⭐"
+                  ]
+                ]
+              },
+              "stem": "La tabla muestra la mascota favorita de los niños del salón. ¿Cuántos niños más eligieron gato que loro?",
+              "hints": [
+                "Cuenta las estrellas de las dos filas.",
+                "Resta las dos cantidades. Lee la nota de la tabla: ¿cuánto vale cada estrella?"
+              ],
+              "explanation": "gato: 9 estrellas = 9; loro: 8 estrellas = 8. 9 − 8 = **1**."
+            },
+            {
+              "id": "pictogramas-2-7335006",
+              "skill_id": "math.datos.g2.pictogramas",
+              "difficulty": 2,
+              "seed": 7335006,
+              "params": {
+                "s0": 9,
+                "s1": 3,
+                "s2": 5,
+                "s3": 1,
+                "set": 1,
+                "q": 1,
+                "i": 3,
+                "j": 0,
+                "scale": 1
+              },
+              "exercise": "Mascota más elegida = ?",
+              "answer": {
+                "kind": "text",
+                "value": "perro",
+                "accepted": []
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "conejo",
+                    "accepted": []
+                  },
+                  "error": "elige-la-fila-mas-corta",
+                  "feedback": "Esa fila es la más corta. Busca la que tiene más estrellas."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "gato",
+                    "accepted": []
+                  },
+                  "error": "elige-otra-opcion",
+                  "feedback": "Cuenta las estrellas de esa fila y compárala con las demás."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "loro",
+                    "accepted": []
+                  },
+                  "error": "elige-otra-opcion",
+                  "feedback": "Cuenta las estrellas de esa fila y compárala con las demás."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "table",
+                "caption": "Cada ⭐ es 1 niño",
+                "headers": [
+                  "Mascota",
+                  "Niños"
+                ],
+                "rows": [
+                  [
+                    "perro",
+                    "⭐⭐⭐⭐⭐⭐⭐⭐⭐"
+                  ],
+                  [
+                    "gato",
+                    "⭐⭐⭐"
+                  ],
+                  [
+                    "loro",
+                    "⭐⭐⭐⭐⭐"
+                  ],
+                  [
+                    "conejo",
+                    "⭐"
+                  ]
+                ]
+              },
+              "stem": "La tabla muestra la mascota favorita de los niños del salón. ¿Qué mascota eligieron más niños?",
+              "hints": [
+                "Compara el largo de las filas.",
+                "Busca la fila con más estrellas."
+              ],
+              "explanation": "La fila más larga es la de perro, con 9 estrellas → **perro**."
+            },
+            {
+              "id": "pictogramas-2-7335007",
+              "skill_id": "math.datos.g2.pictogramas",
+              "difficulty": 2,
+              "seed": 7335007,
+              "params": {
+                "s0": 5,
+                "s1": 8,
+                "s2": 2,
+                "s3": 3,
+                "set": 0,
+                "q": 2,
+                "i": 1,
+                "j": 2,
+                "scale": 1
+              },
+              "exercise": "Niños que eligieron plátano − niños que eligieron fresa = ?",
+              "answer": {
+                "kind": "integer",
+                "value": 6
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 10
+                  },
+                  "error": "suma-en-vez-de-comparar",
+                  "feedback": "Buscas la diferencia entre los dos: ¿cuánto le falta al menor para llegar al mayor?"
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 8
+                  },
+                  "error": "elige-un-dato",
+                  "feedback": "Ese número ya está en el problema. La pregunta pide otra cosa."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 7
+                  },
+                  "error": "conteo-de-mas",
+                  "feedback": "Casi. Te pasaste por uno: vuelve a contar con calma."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "table",
+                "caption": "Cada ⭐ es 1 niño",
+                "headers": [
+                  "Fruta",
+                  "Niños"
+                ],
+                "rows": [
+                  [
+                    "mango",
+                    "⭐⭐⭐⭐⭐"
+                  ],
+                  [
+                    "plátano",
+                    "⭐⭐⭐⭐⭐⭐⭐⭐"
+                  ],
+                  [
+                    "fresa",
+                    "⭐⭐"
+                  ],
+                  [
+                    "uva",
+                    "⭐⭐⭐"
+                  ]
+                ]
+              },
+              "stem": "La tabla muestra la fruta favorita de los niños del salón. ¿Cuántos niños más eligieron plátano que fresa?",
+              "hints": [
+                "Cuenta las estrellas de las dos filas.",
+                "Resta las dos cantidades. Lee la nota de la tabla: ¿cuánto vale cada estrella?"
+              ],
+              "explanation": "plátano: 8 estrellas = 8; fresa: 2 estrellas = 2. 8 − 2 = **6**."
+            },
+            {
+              "id": "pictogramas-3-7335008",
+              "skill_id": "math.datos.g2.pictogramas",
+              "difficulty": 3,
+              "seed": 7335008,
+              "params": {
+                "s0": 5,
+                "s1": 1,
+                "s2": 4,
+                "s3": 6,
+                "set": 0,
+                "q": 0,
+                "i": 0,
+                "j": 2,
+                "scale": 2
+              },
+              "exercise": "Niños que eligieron mango = ?",
+              "answer": {
+                "kind": "integer",
+                "value": 10
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 5
+                  },
+                  "error": "olvida-la-escala",
+                  "feedback": "Mira la nota de la tabla: cada estrella puede valer más de uno."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 2
+                  },
+                  "error": "lee-otra-fila",
+                  "feedback": "Revisa la fila: esa cantidad es de otra opción."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 8
+                  },
+                  "error": "lee-otra-fila",
+                  "feedback": "Revisa la fila: esa cantidad es de otra opción."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "table",
+                "caption": "Cada ⭐ son 2 niños",
+                "headers": [
+                  "Fruta",
+                  "Niños"
+                ],
+                "rows": [
+                  [
+                    "mango",
+                    "⭐⭐⭐⭐⭐"
+                  ],
+                  [
+                    "plátano",
+                    "⭐"
+                  ],
+                  [
+                    "fresa",
+                    "⭐⭐⭐⭐"
+                  ],
+                  [
+                    "uva",
+                    "⭐⭐⭐⭐⭐⭐"
+                  ]
+                ]
+              },
+              "stem": "La tabla muestra la fruta favorita de los niños del salón. ¿Cuántos niños eligieron mango?",
+              "hints": [
+                "Busca la fila y cuenta sus estrellas.",
+                "Lee la nota de la tabla: ¿cuánto vale cada estrella?"
+              ],
+              "explanation": "mango: 5 estrellas, cada una vale 2: el doble de 5 = 10 → **10**."
+            },
+            {
+              "id": "pictogramas-3-7335009",
+              "skill_id": "math.datos.g2.pictogramas",
+              "difficulty": 3,
+              "seed": 7335009,
+              "params": {
+                "s0": 1,
+                "s1": 6,
+                "s2": 7,
+                "s3": 5,
+                "set": 1,
+                "q": 0,
+                "i": 2,
+                "j": 3,
+                "scale": 2
+              },
+              "exercise": "Niños que eligieron loro = ?",
+              "answer": {
+                "kind": "integer",
+                "value": 14
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 7
+                  },
+                  "error": "olvida-la-escala",
+                  "feedback": "Mira la nota de la tabla: cada estrella puede valer más de uno."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 2
+                  },
+                  "error": "lee-otra-fila",
+                  "feedback": "Revisa la fila: esa cantidad es de otra opción."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 12
+                  },
+                  "error": "lee-otra-fila",
+                  "feedback": "Revisa la fila: esa cantidad es de otra opción."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "table",
+                "caption": "Cada ⭐ son 2 niños",
+                "headers": [
+                  "Mascota",
+                  "Niños"
+                ],
+                "rows": [
+                  [
+                    "perro",
+                    "⭐"
+                  ],
+                  [
+                    "gato",
+                    "⭐⭐⭐⭐⭐⭐"
+                  ],
+                  [
+                    "loro",
+                    "⭐⭐⭐⭐⭐⭐⭐"
+                  ],
+                  [
+                    "conejo",
+                    "⭐⭐⭐⭐⭐"
+                  ]
+                ]
+              },
+              "stem": "La tabla muestra la mascota favorita de los niños del salón. ¿Cuántos niños eligieron loro?",
+              "hints": [
+                "Busca la fila y cuenta sus estrellas.",
+                "Lee la nota de la tabla: ¿cuánto vale cada estrella?"
+              ],
+              "explanation": "loro: 7 estrellas, cada una vale 2: el doble de 7 = 14 → **14**."
+            }
+          ],
+          "rules": {
+            "hints": true,
+            "max_attempts": 2,
+            "explanation": "after-attempts",
+            "feedback": true
+          }
+        },
+        {
+          "kind": "quiz",
+          "body": null,
+          "items": [
+            {
+              "id": "pictogramas-2-7335010",
+              "skill_id": "math.datos.g2.pictogramas",
+              "difficulty": 2,
+              "seed": 7335010,
+              "params": {
+                "s0": 8,
+                "s1": 1,
+                "s2": 9,
+                "s3": 4,
+                "set": 0,
+                "q": 2,
+                "i": 2,
+                "j": 3,
+                "scale": 1
+              },
+              "exercise": "Niños que eligieron fresa − niños que eligieron uva = ?",
+              "answer": {
+                "kind": "integer",
+                "value": 5
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 13
+                  },
+                  "error": "suma-en-vez-de-comparar",
+                  "feedback": "Buscas la diferencia entre los dos: ¿cuánto le falta al menor para llegar al mayor?"
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 9
+                  },
+                  "error": "elige-un-dato",
+                  "feedback": "Ese número ya está en el problema. La pregunta pide otra cosa."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 6
+                  },
+                  "error": "conteo-de-mas",
+                  "feedback": "Casi. Te pasaste por uno: vuelve a contar con calma."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "table",
+                "caption": "Cada ⭐ es 1 niño",
+                "headers": [
+                  "Fruta",
+                  "Niños"
+                ],
+                "rows": [
+                  [
+                    "mango",
+                    "⭐⭐⭐⭐⭐⭐⭐⭐"
+                  ],
+                  [
+                    "plátano",
+                    "⭐"
+                  ],
+                  [
+                    "fresa",
+                    "⭐⭐⭐⭐⭐⭐⭐⭐⭐"
+                  ],
+                  [
+                    "uva",
+                    "⭐⭐⭐⭐"
+                  ]
+                ]
+              },
+              "stem": "La tabla muestra la fruta favorita de los niños del salón. ¿Cuántos niños más eligieron fresa que uva?",
+              "hints": [
+                "Cuenta las estrellas de las dos filas.",
+                "Resta las dos cantidades. Lee la nota de la tabla: ¿cuánto vale cada estrella?"
+              ],
+              "explanation": "fresa: 9 estrellas = 9; uva: 4 estrellas = 4. 9 − 4 = **5**."
+            },
+            {
+              "id": "pictogramas-2-7335011",
+              "skill_id": "math.datos.g2.pictogramas",
+              "difficulty": 2,
+              "seed": 7335011,
+              "params": {
+                "s0": 3,
+                "s1": 5,
+                "s2": 8,
+                "s3": 6,
+                "set": 0,
+                "q": 1,
+                "i": 1,
+                "j": 0,
+                "scale": 1
+              },
+              "exercise": "Fruta más elegida = ?",
+              "answer": {
+                "kind": "text",
+                "value": "fresa",
+                "accepted": []
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "mango",
+                    "accepted": []
+                  },
+                  "error": "elige-la-fila-mas-corta",
+                  "feedback": "Esa fila es la más corta. Busca la que tiene más estrellas."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "plátano",
+                    "accepted": []
+                  },
+                  "error": "elige-otra-opcion",
+                  "feedback": "Cuenta las estrellas de esa fila y compárala con las demás."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "uva",
+                    "accepted": []
+                  },
+                  "error": "elige-otra-opcion",
+                  "feedback": "Cuenta las estrellas de esa fila y compárala con las demás."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "table",
+                "caption": "Cada ⭐ es 1 niño",
+                "headers": [
+                  "Fruta",
+                  "Niños"
+                ],
+                "rows": [
+                  [
+                    "mango",
+                    "⭐⭐⭐"
+                  ],
+                  [
+                    "plátano",
+                    "⭐⭐⭐⭐⭐"
+                  ],
+                  [
+                    "fresa",
+                    "⭐⭐⭐⭐⭐⭐⭐⭐"
+                  ],
+                  [
+                    "uva",
+                    "⭐⭐⭐⭐⭐⭐"
+                  ]
+                ]
+              },
+              "stem": "La tabla muestra la fruta favorita de los niños del salón. ¿Qué fruta eligieron más niños?",
+              "hints": [
+                "Compara el largo de las filas.",
+                "Busca la fila con más estrellas."
+              ],
+              "explanation": "La fila más larga es la de fresa, con 8 estrellas → **fresa**."
+            },
+            {
+              "id": "pictogramas-2-7335012",
+              "skill_id": "math.datos.g2.pictogramas",
+              "difficulty": 2,
+              "seed": 7335012,
+              "params": {
+                "s0": 4,
+                "s1": 5,
+                "s2": 1,
+                "s3": 3,
+                "set": 1,
+                "q": 1,
+                "i": 3,
+                "j": 1,
+                "scale": 1
+              },
+              "exercise": "Mascota más elegida = ?",
+              "answer": {
+                "kind": "text",
+                "value": "gato",
+                "accepted": []
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "loro",
+                    "accepted": []
+                  },
+                  "error": "elige-la-fila-mas-corta",
+                  "feedback": "Esa fila es la más corta. Busca la que tiene más estrellas."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "perro",
+                    "accepted": []
+                  },
+                  "error": "elige-otra-opcion",
+                  "feedback": "Cuenta las estrellas de esa fila y compárala con las demás."
+                },
+                {
+                  "value": {
+                    "kind": "text",
+                    "value": "conejo",
+                    "accepted": []
+                  },
+                  "error": "elige-otra-opcion",
+                  "feedback": "Cuenta las estrellas de esa fila y compárala con las demás."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "table",
+                "caption": "Cada ⭐ es 1 niño",
+                "headers": [
+                  "Mascota",
+                  "Niños"
+                ],
+                "rows": [
+                  [
+                    "perro",
+                    "⭐⭐⭐⭐"
+                  ],
+                  [
+                    "gato",
+                    "⭐⭐⭐⭐⭐"
+                  ],
+                  [
+                    "loro",
+                    "⭐"
+                  ],
+                  [
+                    "conejo",
+                    "⭐⭐⭐"
+                  ]
+                ]
+              },
+              "stem": "La tabla muestra la mascota favorita de los niños del salón. ¿Qué mascota eligieron más niños?",
+              "hints": [
+                "Compara el largo de las filas.",
+                "Busca la fila con más estrellas."
+              ],
+              "explanation": "La fila más larga es la de gato, con 5 estrellas → **gato**."
+            },
+            {
+              "id": "pictogramas-2-7335013",
+              "skill_id": "math.datos.g2.pictogramas",
+              "difficulty": 2,
+              "seed": 7335013,
+              "params": {
+                "s0": 3,
+                "s1": 4,
+                "s2": 9,
+                "s3": 7,
+                "set": 0,
+                "q": 2,
+                "i": 2,
+                "j": 1,
+                "scale": 1
+              },
+              "exercise": "Niños que eligieron fresa − niños que eligieron plátano = ?",
+              "answer": {
+                "kind": "integer",
+                "value": 5
+              },
+              "distractors": [
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 13
+                  },
+                  "error": "suma-en-vez-de-comparar",
+                  "feedback": "Buscas la diferencia entre los dos: ¿cuánto le falta al menor para llegar al mayor?"
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 9
+                  },
+                  "error": "elige-un-dato",
+                  "feedback": "Ese número ya está en el problema. La pregunta pide otra cosa."
+                },
+                {
+                  "value": {
+                    "kind": "integer",
+                    "value": 6
+                  },
+                  "error": "conteo-de-mas",
+                  "feedback": "Casi. Te pasaste por uno: vuelve a contar con calma."
+                }
+              ],
+              "response": "choice",
+              "figure": {
+                "kind": "table",
+                "caption": "Cada ⭐ es 1 niño",
+                "headers": [
+                  "Fruta",
+                  "Niños"
+                ],
+                "rows": [
+                  [
+                    "mango",
+                    "⭐⭐⭐"
+                  ],
+                  [
+                    "plátano",
+                    "⭐⭐⭐⭐"
+                  ],
+                  [
+                    "fresa",
+                    "⭐⭐⭐⭐⭐⭐⭐⭐⭐"
+                  ],
+                  [
+                    "uva",
+                    "⭐⭐⭐⭐⭐⭐⭐"
+                  ]
+                ]
+              },
+              "stem": "La tabla muestra la fruta favorita de los niños del salón. ¿Cuántos niños más eligieron fresa que plátano?",
+              "hints": [
+                "Cuenta las estrellas de las dos filas.",
+                "Resta las dos cantidades. Lee la nota de la tabla: ¿cuánto vale cada estrella?"
+              ],
+              "explanation": "fresa: 9 estrellas = 9; plátano: 4 estrellas = 4. 9 − 4 = **5**."
+            }
+          ],
+          "rules": {
+            "hints": false,
+            "max_attempts": 1,
+            "explanation": "after-section",
+            "feedback": false
+          }
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-08T23:04:37.726215Z",
+  "review_note": null
+}
