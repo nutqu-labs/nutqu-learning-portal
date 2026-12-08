@@ -1,0 +1,30 @@
+{
+  "packages": [
+    {
+      "id": "fabrizio-suma-con-canje",
+      "version": 1,
+      "title": "Suma con canje (llevando)",
+      "kind": "practice",
+      "subject": "math",
+      "learner_alias": "fabrizio",
+      "skill_ids": [
+        "math.cantidad.g2.suma-con-canje"
+      ],
+      "created_at": "2026-12-08T23:22:49.309539Z",
+      "path": "packages/fabrizio-suma-con-canje/v1.json"
+    },
+    {
+      "id": "benjamin-fracciones-suma-distinto-denominador",
+      "version": 1,
+      "title": "Suma de fracciones con distinto denominador",
+      "kind": "practice",
+      "subject": "math",
+      "learner_alias": "benjamin",
+      "skill_ids": [
+        "math.cantidad.g5.fracciones-suma-distinto-denominador"
+      ],
+      "created_at": "2026-12-08T23:22:49.010262Z",
+      "path": "packages/benjamin-fracciones-suma-distinto-denominador/v1.json"
+    }
+  ]
+}
