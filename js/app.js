@@ -1,6 +1,10 @@
-// Portal de práctica: lee los paquetes publicados (JSON del contrato 1.0) y los muestra.
-import { checkChoice, checkInput, choiceOptions, formatAnswer } from "./check.js";
+// Portal de práctica: lee los paquetes publicados (JSON del contrato 1.0) y los convierte
+// en juegos. Nunca calcula respuestas y nunca le muestra la respuesta al niño.
+import { checkChoice, checkInput, choiceOptions } from "./check.js";
+import { confetti, h, sfx, soundOn, toggleSound } from "./games/common.js";
+import { gameFor } from "./games/index.js";
 import { renderMarkdown } from "./markdown.js";
+import { maskResult } from "./mask.js";
 import { answeredItems, buildResult, exportResults, loadResults, saveResult } from "./results.js";
 
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -9,29 +13,16 @@ const app = document.getElementById("app");
 
 const SECTION_NAMES = {
   explanation: "Aprendemos",
-  "guided-example": "Ejemplo guiado",
-  practice: "Práctica",
-  quiz: "Mini-evaluación",
+  "guided-example": "Lo hacemos juntos",
+  practice: "Practica",
+  quiz: "Desafío final",
 };
-const CHEERS = ["¡Muy bien!", "¡Excelente!", "¡Correcto!", "¡Así se hace!"];
+const CHEERS = ["¡Muy bien!", "¡Excelente!", "¡Lo lograste!", "¡Genial!", "¡Así se hace!"];
+const RETRY = ["Casi… ¡inténtalo otra vez!", "¡Tú puedes! Prueba de nuevo.", "Mmm, revisa bien y vuelve a intentar."];
+const AVATAR_COLORS = ["#ff7043", "#42a5f5", "#66bb6a", "#ab47bc", "#ffca28", "#26c6da"];
+const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
-// --- Ayudas de DOM ------------------------------------------------------------------
-
-/** Crea un elemento. Los textos van siempre como texto, nunca como HTML. */
-function h(tag, attrs = {}, ...children) {
-  const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    if (v === undefined || v === null || v === false) continue;
-    if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
-    else if (k === "class") el.className = v;
-    else el.setAttribute(k, v === true ? "" : v);
-  }
-  for (const child of children.flat()) {
-    if (child === null || child === undefined || child === false) continue;
-    el.append(child instanceof Node ? child : document.createTextNode(String(child)));
-  }
-  return el;
-}
+// --- Ayudas -------------------------------------------------------------------------
 
 /** Markdown limitado ya escapado por renderMarkdown. */
 function md(text, cls = "md") {
@@ -51,15 +42,71 @@ async function getJson(path) {
   return res.json();
 }
 
-// --- Figuras ------------------------------------------------------------------------
+function stars(n, of = 3) {
+  return h(
+    "span",
+    { class: "stars", "aria-label": `${n} de ${of} estrellas` },
+    Array.from({ length: of }, (_, i) => h("i", { class: i < n ? "on" : "" })),
+  );
+}
+
+function bestStars(pkg) {
+  return Number(JSON.parse(localStorage.getItem("nutqu.stars") ?? "{}")[`${pkg.id}@${pkg.version}`] ?? 0);
+}
+
+function saveStars(pkg, n) {
+  const all = JSON.parse(localStorage.getItem("nutqu.stars") ?? "{}");
+  const key = `${pkg.id}@${pkg.version}`;
+  all[key] = Math.max(Number(all[key] ?? 0), n);
+  localStorage.setItem("nutqu.stars", JSON.stringify(all));
+}
+
+function soundButton() {
+  const b = h("button", { type: "button", class: "icon-btn sound", "aria-label": "Sonido" });
+  const paint = () => {
+    b.classList.toggle("muted", !soundOn());
+    b.title = soundOn() ? "Apagar sonido" : "Encender sonido";
+  };
+  b.addEventListener("click", () => {
+    toggleSound();
+    paint();
+  });
+  paint();
+  return b;
+}
+
+/** Mascota que habla: los mensajes, pistas y ánimos salen de su globo. */
+function mascot() {
+  const bubble = h("div", { class: "bubble", role: "status", "aria-live": "polite" });
+  const owl = h(
+    "div",
+    { class: "owl", "aria-hidden": "true" },
+    h("span", { class: "ear l" }),
+    h("span", { class: "ear r" }),
+    h("span", { class: "eye l" }, h("i")),
+    h("span", { class: "eye r" }, h("i")),
+    h("span", { class: "beak" }),
+    h("span", { class: "belly" }),
+  );
+  const el = h("div", { class: "mascot" }, owl, bubble);
+  return {
+    el,
+    say(text, mood = "") {
+      bubble.textContent = text ?? "";
+      bubble.className = `bubble ${mood}`;
+      owl.className = `owl ${mood}`;
+    },
+  };
+}
+
+// --- Figuras del paquete -------------------------------------------------------------
 
 function figure(fig) {
   if (!fig) return null;
   if (fig.kind === "svg") {
-    // Siempre como imagen (D-016): el SVG no se inserta en la página.
+    // Siempre como imagen (D-016): el SVG del paquete no se inserta en la página.
     const src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(fig.svg);
     const width = Number(fig.svg.match(/\bwidth="(\d+(?:\.\d+)?)"/)?.[1]) || null;
-    // Un poco más grande que su tamaño original; el CSS lo limita al ancho de la pantalla.
     return h("figure", { class: "figure" }, h("img", { src, alt: fig.alt, width: width && Math.round(width * 1.5) }));
   }
   if (fig.kind === "table") {
@@ -90,11 +137,15 @@ async function home() {
   }
   const aliases = [...new Set(index.packages.map((p) => p.learner_alias))].sort();
   show(
-    h("h1", {}, "¿Quién va a practicar?"),
+    h("header", { class: "hero" }, h("h1", {}, "¿Quién va a jugar hoy?"), soundButton()),
     h(
       "div",
-      { class: "grid" },
-      aliases.map((alias) => h("a", { class: "card big", href: `#/a/${alias}` }, alias)),
+      { class: "kids" },
+      aliases.map((alias, i) => {
+        const avatar = h("span", { class: "avatar" }, alias.slice(0, 1).toUpperCase());
+        avatar.style.setProperty("--c", AVATAR_COLORS[i % AVATAR_COLORS.length]);
+        return h("a", { class: "kid", href: `#/a/${alias}` }, avatar, h("span", { class: "kid-name" }, alias));
+      }),
     ),
     aliases.length ? null : h("p", { class: "empty" }, "Todavía no hay material publicado."),
   );
@@ -104,25 +155,27 @@ async function learner(alias) {
   const index = await getJson("packages/index.json");
   const mine = index.packages.filter((p) => p.learner_alias === alias);
   const cards = await Promise.all(
-    mine.map(async (entry) => {
+    mine.map(async (entry, i) => {
       const pkg = await getJson(entry.path);
       const total = pkg.units.flatMap((u) => u.sections.flatMap((s) => s.items)).length;
       const done = answeredItems(pkg).size;
-      const status = done === 0 ? "Nuevo" : done >= total ? "Terminado ✓" : `${done} de ${total}`;
-      return h(
+      const card = h(
         "a",
-        { class: "card", href: `#/p/${entry.id}/${entry.version}` },
+        { class: "world", href: `#/p/${entry.id}/${entry.version}` },
+        h("span", { class: "world-badge" }, String(i + 1)),
         h("strong", {}, entry.title),
-        h("span", { class: "muted" }, entry.kind === "assessment" ? "Prueba" : "Práctica"),
-        h("span", { class: "badge" }, status),
+        stars(bestStars(pkg)),
+        h("span", { class: "muted" }, done === 0 ? "¡Nuevo!" : done >= total ? "Completado" : `Vas en ${done} de ${total}`),
       );
+      card.style.setProperty("--hue", String((i * 67 + 200) % 360));
+      return card;
     }),
   );
   show(
-    h("a", { class: "back", href: "#/" }, "← Cambiar de niño"),
-    h("h1", {}, `Hola, ${alias} 👋`),
-    h("p", {}, "Elige qué quieres practicar:"),
-    h("div", { class: "grid" }, cards),
+    h("header", { class: "hero" }, h("a", { class: "back", href: "#/" }, "← Inicio"), soundButton()),
+    h("h1", {}, `¡Hola, ${alias}!`),
+    h("p", { class: "lead" }, "Elige un mundo para jugar:"),
+    h("div", { class: "worlds" }, cards),
     downloadBox(alias),
   );
 }
@@ -131,8 +184,9 @@ function downloadBox(alias) {
   const mine = loadResults().filter((r) => r.learner_alias === alias);
   if (!mine.length) return null;
   return h(
-    "div",
+    "details",
     { class: "box" },
+    h("summary", {}, "Para papá o mamá"),
     h("p", {}, `Hay ${mine.length} respuesta(s) guardadas en este dispositivo.`),
     h("button", { class: "secondary", onclick: () => download(alias, mine) }, "Descargar resultados"),
   );
@@ -151,7 +205,7 @@ function download(alias, results) {
 
 // --- Práctica -----------------------------------------------------------------------
 
-/** Pasos de un paquete: textos de sección, ítems y repasos de fin de sección. */
+/** Pasos de un paquete: textos de sección, ejercicios y repasos de fin de sección. */
 function steps(pkg) {
   const out = [];
   for (const unit of pkg.units) {
@@ -180,19 +234,18 @@ async function practice(id, version, start = 0) {
   const render = () => {
     const step = all[index];
     const done = all.slice(0, index).filter((s) => s.type === "item").length;
-    const fill = h("div");
-    fill.style.width = `${total ? (100 * done) / total : 100}%`; // CSSOM: permitido por la CSP
-    const bar = h(
-      "div",
-      { class: "progress", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": total, "aria-valuenow": done },
-      fill,
+    const path = h(
+      "ol",
+      { class: "path", "aria-label": `Ejercicio ${Math.min(done + 1, total)} de ${total}` },
+      Array.from({ length: total }, (_, i) => h("li", { class: i < done ? "done" : i === done ? "now" : "" })),
     );
     const top = h(
       "header",
       { class: "top" },
       h("a", { class: "back", href: `#/a/${pkg.learner_alias}` }, "← Salir"),
       h("span", { class: "title" }, pkg.title),
-      bar,
+      soundButton(),
+      path,
     );
     if (step.type === "text") show(top, textStep(step, next));
     else if (step.type === "item") show(top, itemStep(step, session, next));
@@ -207,127 +260,122 @@ function sectionTitle(section) {
 }
 
 function textStep({ section }, next) {
+  const guide = mascot();
+  guide.say("¡Mira esto antes de jugar!");
   return h(
     "main",
     {},
     sectionTitle(section),
+    guide.el,
     md(section.body, "md lesson"),
-    h("button", { onclick: next, autofocus: true }, "Continuar →"),
+    h("button", { class: "big-btn", onclick: next, autofocus: true }, "¡A jugar! →"),
   );
 }
 
 function itemStep({ section, item }, session, next) {
   const rules = section.rules;
-  const silent = rules.explanation === "after-section"; // mini-evaluación: no se corrige al momento
-  const state = { attempts: 0, first: null, finished: false, hints: 0 };
-  const message = h("div", { class: "message", role: "status", "aria-live": "polite" });
+  const silent = rules.explanation === "after-section"; // desafío final: se corrige al terminar
+  const state = { attempts: 0, first: null, finished: false, recovering: false, hints: 0, stepsShown: false };
+  const guide = mascot();
   const after = h("div", { class: "after" });
-  const hintBox = h("div", { class: "hints" });
+  const solution = h("div", { class: "solution-box" });
+  const options = choiceOptions(item);
+  const game = gameFor(item);
 
-  const say = (text, kind) => {
-    message.className = `message ${kind ?? ""}`;
-    message.textContent = text ?? "";
-  };
-
-  const finish = (correct, response) => {
-    state.finished = true;
+  const record = (correct) => {
     const result = buildResult({
       pkg: session.pkg,
       item,
       section: section.kind,
-      correct: correct && state.attempts === 1,
+      correct,
       attempts: state.attempts,
-      response: state.first ?? response,
+      response: state.first,
     });
     saveResult(result);
-    session.answers.set(item.id, { correct, response: state.first ?? response, result });
-    for (const el of answerArea.querySelectorAll("input, button")) el.disabled = true;
-    if (silent) {
-      say("Respuesta guardada ✓", "neutral");
-    } else if (!correct) {
-      after.append(h("p", { class: "answer" }, "La respuesta es ", h("strong", {}, formatAnswer(item.answer)), "."));
-      if (item.explanation) after.append(md(item.explanation, "md solution"));
-    } else if (rules.explanation === "always" && item.explanation && !solutionShown) {
-      after.append(md(item.explanation, "md solution"));
-    }
-    after.append(h("button", { onclick: next, class: "next" }, "Siguiente →"));
-    after.querySelector("button.next").focus();
+    session.answers.set(item.id, { correct, response: state.first, result });
+  };
+
+  const showSteps = () => {
+    if (state.stepsShown || !item.explanation) return;
+    state.stepsShown = true;
+    // Los pasos sin el resultado: el niño lo completa.
+    solution.append(
+      h("p", { class: "solution-title" }, "Así se resuelve. Completa el resultado:"),
+      md(maskResult(item.explanation, item.answer), "md solution"),
+    );
+  };
+
+  const finish = () => {
+    state.finished = true;
+    after.append(h("button", { class: "big-btn next", onclick: next }, "Siguiente →"));
+    setTimeout(() => after.querySelector("button")?.focus(), 50);
   };
 
   const handle = (outcome, response) => {
+    if (state.finished) return { status: "done" };
     if (outcome.status === "invalid") {
-      say(outcome.feedback, "warn");
-      return;
+      guide.say(outcome.feedback, "think");
+      return outcome;
+    }
+    if (state.recovering) {
+      if (outcome.status === "correct") {
+        guide.say("¡Eso es! Ahora ya sabes cómo se hace.", "happy");
+        finish();
+      } else {
+        guide.say("Sigue los pasos y completa el resultado.", "think");
+      }
+      return outcome;
     }
     state.attempts += 1;
-    if (state.first === null) state.first = response;
-    if (outcome.status === "correct") {
-      if (!silent) say(CHEERS[state.attempts % CHEERS.length], "ok");
-      finish(true, response);
-      return;
-    }
-    const left = rules.max_attempts - state.attempts;
+    state.first ??= response;
     if (silent) {
-      finish(false, response);
-      return;
+      record(outcome.status === "correct" && state.attempts === 1);
+      guide.say("¡Respuesta guardada! Lo vemos al final.");
+      finish();
+      return { status: "saved" };
     }
-    let text = outcome.status === "simplify" ? outcome.feedback : "Todavía no.";
-    if (outcome.status === "wrong" && rules.feedback && outcome.feedback) text = outcome.feedback;
-    if (left > 0) say(`${text} ${left === 1 ? "Te queda un intento." : `Te quedan ${left} intentos.`}`, "bad");
-    else {
-      say(text, "bad");
-      finish(false, response);
+    if (outcome.status === "correct") {
+      record(state.attempts === 1);
+      guide.say(pick(CHEERS), "happy");
+      finish();
+      return outcome;
     }
+    const message =
+      outcome.status === "simplify"
+        ? outcome.feedback
+        : rules.feedback && outcome.feedback
+          ? outcome.feedback
+          : pick(RETRY);
+    if (state.attempts < rules.max_attempts) {
+      guide.say(message, "think");
+      return outcome;
+    }
+    // Se acabaron los intentos: cuenta como error, pero no se le da la respuesta.
+    record(false);
+    state.recovering = true;
+    showSteps();
+    guide.say(item.explanation ? `${message} Mira los pasos y completa el resultado.` : `${message} Vuelve a intentarlo.`, "think");
+    return outcome;
   };
 
-  let answerArea;
-  if (item.response === "choice") {
-    const options = choiceOptions(item);
-    answerArea = h(
-      "div",
-      { class: "choices" },
-      options.map((opt, i) =>
-        h(
-          "button",
-          {
-            class: "choice",
-            onclick: (ev) => {
-              if (state.finished) return;
-              const outcome = checkChoice(options, i);
-              if (outcome.status === "wrong" && !silent) ev.currentTarget.disabled = true;
-              handle(outcome, opt.label);
-            },
-          },
-          opt.label,
-        ),
-      ),
-    );
-  } else {
-    const input = h("input", {
-      type: "text",
-      inputmode: item.answer.kind === "text" ? "text" : "decimal",
-      autocomplete: "off",
-      "aria-label": "Tu respuesta",
-      placeholder: item.answer.kind === "fraction" ? "Ej.: 3/4" : "Tu respuesta",
-    });
-    const submit = (ev) => {
-      ev.preventDefault();
-      if (state.finished) return;
-      handle(checkInput(item, input.value), input.value.trim());
-      if (!state.finished) input.select();
-    };
-    answerArea = h("form", { class: "answer-form", onsubmit: submit }, input, h("button", { type: "submit" }, "Comprobar"));
-    setTimeout(() => input.focus(), 0);
-  }
+  const ctx = {
+    options,
+    kind: item.answer.kind,
+    choose: (i) => handle(checkChoice(options, i), options[i].label),
+    submit: (raw) => handle(checkInput(item, raw), String(raw).trim()),
+  };
+  const playground = h("div", { class: "playground" });
+  game.mount(playground, ctx);
 
   const tools = h("div", { class: "tools" });
   if (rules.hints && item.hints?.length) {
     const hintButton = h(
       "button",
       {
+        type: "button",
         class: "secondary",
         onclick: () => {
-          hintBox.append(h("p", { class: "hint" }, `💡 ${item.hints[state.hints]}`));
+          guide.say(`Pista: ${item.hints[state.hints]}`, "hint");
           state.hints += 1;
           if (state.hints >= item.hints.length) hintButton.disabled = true;
         },
@@ -336,78 +384,89 @@ function itemStep({ section, item }, session, next) {
     );
     tools.append(hintButton);
   }
-  let solutionShown = false;
   if (rules.explanation === "always" && item.explanation) {
-    const solution = h(
+    const how = h(
       "button",
       {
+        type: "button",
         class: "secondary",
         onclick: () => {
-          solutionShown = true;
-          after.prepend(md(item.explanation, "md solution"));
-          solution.disabled = true;
+          showSteps();
+          how.disabled = true;
         },
       },
-      "Ver cómo se resuelve",
+      "¿Cómo se hace?",
     );
-    tools.append(solution);
+    tools.append(how);
   }
+  guide.say(silent ? "¡Último desafío! Responde lo mejor que puedas." : "¡Tú puedes!");
 
   return h(
     "main",
-    { "data-item": item.id },
+    { "data-item": item.id, "data-game": game.id },
     sectionTitle(section),
-    // Se muestra el enunciado; el ejercicio simbólico solo si no hay enunciado
-    // (en los problemas verbales revelaría la operación).
-    md(item.stem ?? item.exercise, "md stem"),
-    figure(item.figure),
-    answerArea,
-    message,
+    h(
+      "div",
+      { class: "question" },
+      // El enunciado; el ejercicio simbólico solo si no hay enunciado
+      // (en los problemas verbales revelaría la operación).
+      md(item.stem ?? item.exercise, "md stem"),
+      figure(item.figure),
+    ),
+    playground,
+    guide.el,
     tools,
-    hintBox,
+    solution,
     after,
   );
 }
 
 function reviewStep({ section }, session, next) {
+  const right = section.items.filter((i) => session.answers.get(i.id)?.correct).length;
+  const all = right === section.items.length;
   const rows = section.items.map((item) => {
     const got = session.answers.get(item.id);
     return h(
       "li",
       { class: got?.correct ? "ok" : "bad" },
       md(item.stem ?? item.exercise, "md"),
-      h(
-        "p",
-        {},
-        got?.correct ? "✓ " : "✗ ",
-        "Respondiste ",
-        h("strong", {}, got?.response ?? "—"),
-        got?.correct ? "" : [". La respuesta es ", h("strong", {}, formatAnswer(item.answer))],
-      ),
-      got?.correct || !item.explanation ? null : md(item.explanation, "md solution"),
+      h("p", {}, got?.correct ? "✓ ¡Correcto!" : "✗ Este lo repasamos:"),
+      got?.correct || !item.explanation ? null : md(maskResult(item.explanation, item.answer), "md solution"),
     );
   });
-  const right = section.items.filter((i) => session.answers.get(i.id)?.correct).length;
+  const guide = mascot();
+  guide.say(
+    all ? "¡Perfecto, todas bien!" : `Acertaste ${right} de ${section.items.length}. ¡Mira cómo se hacen las otras!`,
+    all ? "happy" : "",
+  );
   return h(
     "main",
     {},
     sectionTitle(section),
-    h("p", { class: "score" }, `Acertaste ${right} de ${section.items.length}.`),
+    guide.el,
     h("ol", { class: "review" }, rows),
-    h("button", { onclick: next }, "Continuar →"),
+    h("button", { class: "big-btn", onclick: next }, "Continuar →"),
   );
 }
 
 function endStep(session, total) {
   const firstTry = [...session.answers.values()].filter((a) => a.result.correct).length;
-  const alias = session.pkg.learner_alias;
-  return h(
+  const ratio = total ? firstTry / total : 0;
+  const earned = ratio >= 0.9 ? 3 : ratio >= 0.7 ? 2 : ratio >= 0.4 ? 1 : 0;
+  saveStars(session.pkg, earned);
+  const main = h(
     "main",
     { class: "end" },
-    h("h1", {}, "¡Terminaste! 🎉"),
-    h("p", { class: "score" }, `Acertaste ${firstTry} de ${total} al primer intento.`),
-    h("a", { class: "button", href: `#/a/${alias}` }, "Volver a mis prácticas"),
+    h("h1", {}, earned === 3 ? "¡Increíble!" : "¡Terminaste!"),
+    stars(earned),
+    h("p", { class: "score" }, `Acertaste ${firstTry} de ${total} a la primera.`),
+    h("a", { class: "big-btn", href: `#/a/${session.pkg.learner_alias}` }, "Volver a mis mundos"),
   );
+  setTimeout(() => {
+    confetti(main, 80);
+    sfx.ok();
+  }, 200);
+  return main;
 }
 
 // --- Rutas --------------------------------------------------------------------------
@@ -418,8 +477,7 @@ async function route() {
     if (parts[0] === "a" && parts[1]) await learner(decodeURIComponent(parts[1]));
     else if (parts[0] === "p" && parts[1] && parts[2]) {
       await practice(parts[1], parts[2], Number(parts[3] ?? 0) || 0);
-    }
-    else await home();
+    } else await home();
   } catch (err) {
     show(h("p", { class: "empty" }, "No se pudo cargar el material."), h("a", { href: "#/" }, "Volver"));
     console.error(err);

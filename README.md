@@ -5,6 +5,7 @@ Portal de práctica de nutqu: un sitio estático (GitHub Pages) donde los niños
 - **Sin compilación ni dependencias:** HTML, CSS y módulos de JavaScript.
 - **Solo lee JSON:** `packages/index.json` y `packages/<id>/v<n>.json`, con el contrato de `schemas/`. Los escribe `nutqu publish`; no se editan a mano.
 - **No calcula respuestas:** compara lo que responde el niño con la respuesta y los distractores del paquete (`js/check.js`).
+- **Juegos y sin respuestas a la vista:** cada ejercicio se juega en uno de 10 juegos (`js/games/`), elegido por la semilla del ítem. Si se acaban los intentos, se muestran los pasos con el resultado tapado y el niño lo completa.
 - **Resultados:** se guardan en el navegador y se descargan como JSON para `nutqu results import`.
 
 ## Uso local
